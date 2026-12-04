@@ -96,7 +96,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 .sb-rot{left:50%;top:-112px;margin-left:-32px;background:var(--navy);cursor:grab}
 .sb-del{right:-32px;top:-32px;background:#d9534f;display:grid}
 .sb-rot svg,.sb-del svg{width:56%;height:56%;pointer-events:none}
-#hint{position:absolute;left:50%;top:1286px;transform:translateX(-50%);background:rgba(30,70,150,.88);color:#fff;font-size:36px;font-weight:700;letter-spacing:.06em;padding:14px 40px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+#hint{position:absolute;left:50%;top:1286px;transform:translateX(-50%);background:rgba(214,118,80,.92);color:#fff;font-size:36px;font-weight:700;letter-spacing:.06em;padding:14px 40px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
 #hint.on{opacity:1}
 #panel.collapsed~#hint{top:1470px}
 .pop.wide{width:820px}
@@ -261,14 +261,14 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 .rs-btn img{width:100%;height:100%;display:block}
 .rs-btn .qshine{inset:0}
 /* 下一題: big navy tab on the right edge, greyed until an answer is picked, then it pulses */
-.qnext{position:absolute;left:1972px;top:1458px;width:330px;height:150px;border-radius:12px;color:#44449a;
+.qnext{position:absolute;left:1972px;top:1458px;width:330px;height:150px;border-radius:12px;color:#6dbbc1;
   background:#fbf9f1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   display:flex;align-items:center;justify-content:center;gap:20px;font-size:56px;font-weight:700;letter-spacing:.1em;
   box-shadow:0 10px 22px rgba(50,52,110,.22),0 1px 3px rgba(50,52,110,.15);transform:rotate(-3deg) translateY(8px);opacity:.6;
   transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1);cursor:pointer}
 .qnext::before{content:"";position:absolute;left:50%;top:-22px;width:130px;height:42px;margin-left:-65px;background:rgba(236,214,150,.85);transform:rotate(4deg);
   clip-path:polygon(0 6%,5% 0,10% 8%,15% 0,100% 0,95% 10%,100% 22%,95% 34%,100% 46%,95% 58%,100% 70%,95% 82%,100% 94%,90% 100%,0 100%,5% 88%,0 76%,5% 64%,0 52%,5% 40%,0 28%,5% 16%)}
-.qnext .ar{width:68px;height:68px;border-radius:50%;background:#44449a;display:grid;place-items:center;flex:none}
+.qnext .ar{width:68px;height:68px;border-radius:50%;background:#6dbbc1;display:grid;place-items:center;flex:none}
 .qnext .ar svg{width:40px;height:40px}
 .qnext.ready{opacity:1;transform:rotate(-3deg);animation:qnhop .6s cubic-bezier(.3,1.6,.5,1)}
 .qnext.ready .ar{animation:qna 1.6s ease-in-out infinite}
@@ -304,13 +304,125 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 @keyframes qhb{50%{transform:translateX(-50%) translateY(10px)}}
 #loader{position:absolute;inset:0;display:grid;place-items:center;background:var(--ground);color:var(--navy);font-size:44px;font-weight:700;z-index:100;transition:opacity .5s}
 @media (prefers-reduced-motion:reduce){#rig,#store,#panel{transition-duration:.01s}#guides path{animation:none}}
+
+/* ---- ver.261130 quiz interactions ---- */
+.qn{position:absolute;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.qbg{position:absolute;left:0;top:0;width:2360px;height:1655px;pointer-events:none}
+.q1w{position:absolute;left:-887px;top:-71px;width:1800px;height:1800px;touch-action:none;cursor:grab}
+.q1w .sec{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.q1w .sp path.f{transition:fill .3s}
+.q1tip{position:absolute;left:806px;top:150px;font:700 38px/1.45 'GenSenRounded2 TW',sans-serif;color:#6b4526;letter-spacing:2px;pointer-events:none}
+.q1c{position:absolute;pointer-events:none;transform-origin:30% 70%}
+.q1c img{width:100%;height:100%;display:block;pointer-events:none}
+.q1c.pick img{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 28px #ffc94d) drop-shadow(0 0 40px #ffd97a)}
+.q1c.pick{animation:q1pk .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes q1pk{0%{transform:scale(.96)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.qfl{animation:qfl 3.4s ease-in-out infinite}
+@keyframes qfl{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.qopt{position:absolute;cursor:pointer}
+.qopt img{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transition:opacity .25s}
+.qopt .s{opacity:0}.qopt.on .s{opacity:1}.qopt.on .u{opacity:0}
+.q2tail{position:absolute;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;touch-action:none;cursor:grab}
+.q2tail::before,.q2tail::after{content:"";position:absolute;inset:70px;border-radius:50%;background:radial-gradient(#fff9d8 0,#ffe28a66 45%,#ffe28a00 70%);animation:q2gl 1.6s ease-in-out infinite}
+.q2tail::after{inset:95px;border:5px solid #fff6c8;background:none;animation:q2rg 1.6s ease-out infinite}
+@keyframes q2gl{0%,100%{transform:scale(.8);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+@keyframes q2rg{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.qhand{position:absolute;width:110px;height:110px;pointer-events:none;animation:qhd 1.6s ease-in-out infinite}
+@keyframes qhd{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--hx,30px),var(--hy,20px))}}
+.cf{position:absolute;left:0;top:0;pointer-events:none;border-radius:3px}
+.q3card{position:absolute;left:0;top:0;width:766px;height:766px;margin:-383px 0 0 -383px;border-radius:40px;background:rgba(255,253,244,.8);box-shadow:0 10px 30px rgba(150,110,40,.13);cursor:pointer;will-change:transform}
+.q3card img{position:absolute;pointer-events:none}
+.q3trk{position:absolute;left:0;top:0;width:2360px;height:1100px;touch-action:none}
+.q3pill{position:absolute;cursor:pointer}
+.q3pill img{position:absolute;left:0;top:0;width:100%;height:100%;transition:opacity .2s;pointer-events:none}
+.q4b{position:absolute;cursor:pointer;transition:opacity .35s,transform .35s}
+.q4b img{width:100%;height:100%;display:block;pointer-events:none}
+.q4dim .q4b{opacity:.42}.q4dim .q4b.on{opacity:1;transform:scale(1.07)}
+.berry{position:absolute;left:0;top:0;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8ea4e8 0,#3f55a8 45%,#26357a 100%);box-shadow:inset -4px -6px 10px rgba(0,0,30,.3);pointer-events:none}
+
+/* ---- ver.261130 decorating UI ---- */
+.pop.side{transform-origin:0 50%}.pop.side::after{left:-14px;top:var(--arrowY,50%);bottom:auto;margin:-15px 0 0 15px}
+:root{--or:#e08661;--btn:#e08661}
+.tb2{position:absolute;top:76px;height:88px;border-radius:44px;background:rgba(255,255,255,.96);box-shadow:0 4px 18px rgba(170,120,70,.14);display:flex;align-items:center;justify-content:center;gap:12px;font-size:44px;font-weight:700;color:var(--btn);pointer-events:auto;padding:0 0 0 8px;transition:transform .15s}
+.tb2:active{transform:scale(.95)}
+.tb2 .ic{width:46px;height:46px;border-radius:50%;background:var(--btn);display:grid;place-items:center}.tb2 .ic svg{width:70%;height:70%}
+#bar2{position:absolute;left:48px;top:1404px;width:2254px;height:214px;border-radius:107px;background:rgba(255,255,255,.95);box-shadow:0 0 36px rgba(255,255,255,.9),0 8px 26px rgba(150,90,50,.12);pointer-events:auto}
+#homeBtn{position:absolute;left:94px;top:1445px;width:132px;height:132px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;pointer-events:auto;transition:background .2s,color .2s,box-shadow .2s;z-index:2}
+#homeBtn svg{width:62px;height:62px}
+#panel.incat #homeBtn{background:#fff;color:var(--or);box-shadow:0 2px 16px rgba(150,100,60,.2)}
+#menuBar{left:0;top:1404px;width:2360px;height:214px;border-radius:0;background:none}
+#menuBar.hide,#catView.hide{opacity:0;pointer-events:none}
+#menuBar .tab{height:214px;line-height:214px;font-size:52px;font-weight:700;color:var(--or);padding:0 26px}
+#menuBar .tab.on{color:#c4643e}
+#catView{position:absolute;inset:0;pointer-events:none}
+#catPill{left:270px;top:1446px;height:130px;min-width:238px;border-radius:65px;background:var(--or);color:#fff;justify-content:center;padding:0 44px;box-sizing:border-box;font-size:54px;pointer-events:none}
+#pages{position:absolute;left:560px;top:1404px;width:1620px;height:214px;pointer-events:auto}
+.pgv{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s}.pgv.on{opacity:1;visibility:visible}
+.pgv .item{position:absolute;top:0;width:270px;height:214px;border-radius:30px}
+.pgv .sep{position:absolute;top:62px;width:4px;height:90px;margin:0 0 0 -2px;background:#dcdddd;border-radius:2px}
+.pgv .item.on{transform:translateY(-8px)}
+.pgv .item.on img{filter:drop-shadow(0 0 10px rgba(224,134,97,.55))}
+.pgv .item.on::after{background:var(--or);bottom:14px}
+#pgNext{left:2188px;top:1484px;width:64px;height:64px;background:#fff;box-shadow:0 2px 10px rgba(150,100,60,.25);border:0}
+#pgNext svg path{stroke:var(--or)}
+#pgNext.back svg{transform:rotate(180deg)}
+#pgNext.on{animation:none}
+#pdots{left:1170px;top:1590px}
+#pdots i{width:13px;height:13px;border:2px solid #d5cbc6}#pdots i.f{background:#d5cbc6}
+#star{position:absolute;left:43px;top:199px;width:222px;height:730px;display:none}
+#star.on{display:block}
+#star img{position:absolute;left:0;top:0;width:222px;pointer-events:none;transition:opacity .25s}
+#starX{opacity:0;clip-path:inset(0 0 100% 0);transition:clip-path .35s ease,opacity .2s!important}
+#starX{left:5px!important;top:-39px!important}#star.open #starX{opacity:1;clip-path:inset(0 0 0 0)}#star.open #starC{opacity:0}
+#star .sh{position:absolute;left:36px;width:150px;height:150px;border-radius:50%;pointer-events:auto;cursor:pointer}
+#star:not(.open) .sh:not([data-k=tog]){pointer-events:none}
+
+#star .sh[data-k=tog]{animation:stpulse 2.4s ease-in-out infinite}
+#star.open .sh[data-k=tog]{animation:none}
+@keyframes stpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,210,120,0)}50%{box-shadow:0 0 0 14px rgba(255,210,120,.35)}}
+#dlg{position:absolute;left:0;top:0;width:2360px;height:260px;transform:translateY(-300px);opacity:0;transition:transform .45s cubic-bezier(.3,1.2,.5,1),opacity .3s;z-index:5}
+#dlg.on{transform:none;opacity:1}
+#dlgBar{position:absolute;left:68px;top:60px;width:2224px;height:160px}
+#dlgFace{position:absolute;left:89px;top:38px;width:213px;height:213px}
+#dlgTxt{position:absolute;left:344px;top:82px;width:1672px;height:114px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+#dlgX{position:absolute;left:2072px;top:104px;width:156px;height:72px;border-radius:36px;pointer-events:auto}
+#dlg:not(.on) #dlgX{pointer-events:none}
+.mode.glow{border-color:var(--or);box-shadow:0 0 0 6px rgba(224,134,97,.25),0 0 30px rgba(224,134,97,.45)}
+.pop .qhand{z-index:3}
+
+#shipM{position:absolute;inset:0;z-index:60;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .45s}
+#shipM.on{opacity:1;pointer-events:auto}
+#shipM .smc{width:980px;padding:80px 70px 64px;background:#fffdf8;border-radius:60px;box-shadow:0 30px 80px rgba(120,70,30,.25);text-align:center;transform:scale(.9);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+#shipM.on .smc{transform:none}
+#shipM .ttl{font-size:64px;font-weight:700;color:#c4643e;letter-spacing:.06em}
+#shipM .sub{font-size:38px;color:#9b8579;margin-top:22px;letter-spacing:.05em}
+#shipM .row{position:absolute;left:0;right:0;top:1515px;z-index:2;display:flex;gap:56px;justify-content:center}
+#shipM button{width:400px;height:116px;border-radius:58px;font-size:50px;font-weight:700;letter-spacing:.08em;box-shadow:0 0 0 6px rgba(255,255,255,.85),0 14px 34px rgba(90,40,10,.45)}
+#shipM .row::before{content:'';position:absolute;left:0;right:0;top:-70px;height:210px;background:linear-gradient(rgba(60,30,10,0),rgba(60,30,10,.28));z-index:-1;pointer-events:none}
+#shipM.on #pvCake,#shipM.on #pvStand{animation:pvIn .7s cubic-bezier(.3,1.3,.5,1) both}
+#shipM.on .row{animation:pvRow .5s .35s ease-out both}
+@keyframes pvIn{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pvRow{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#shipNo{background:#fff;color:#c4643e}
+#shipYes{background:#c95f36;color:#fff}
+.layC .rs-btn{left:1197px;top:1309px}
+.layC .lc .gold{font-size:calc(var(--k)*31px);line-height:1.6}
+
+.walkers.glass{-webkit-mask-image:none;mask-image:none;clip-path:inset(0 344px 295px 344px)}
+.qfly{position:absolute;inset:0;pointer-events:none;z-index:20}
+.qscr.hold .rcd,.qscr.hold .rs-rib,.qscr.hold .rs-btn,.qscr.hold .rs-spk{animation-play-state:paused!important}
+.qhot{animation:qhot 1.8s ease-in-out infinite}
+@keyframes qhot{0%,100%{filter:drop-shadow(0 0 0 rgba(255,220,140,0))}50%{filter:drop-shadow(0 0 18px rgba(255,220,140,.8))}}
+
+#danmaku{-webkit-mask-image:none!important;mask-image:none!important}
+.dm1{position:absolute;left:0;right:0;top:262px;text-align:center;white-space:nowrap;font-size:64px;line-height:80px;font-weight:700;letter-spacing:.08em;color:#bc3137}
+.dm1 span{display:inline-block;transform-origin:50% 0}
 </style></head><body>
 
 <div id="vp"><div id="stage">
   <!-- EDITOR -->
   <div id="editor" class="layer">
-    <img class="abs" id="bgImg" src="a/bg.jpg" style="left:0;top:0;width:2360px;height:1655px" alt="">
-    <img class="abs" src="a/table.png" style="left:0;top:1098px;width:2359px;height:557px" alt="">
+    <img class="abs" id="bgImg" src="a/bg2.jpg" style="left:0;top:0;width:2360px;height:1655px" alt="">
     <svg id="plateSvg" class="abs noev" width="2360" height="1655" viewBox="0 0 2360 1655" style="left:0;top:0">
       <defs><filter id="pshadow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="10"/></filter></defs>
       <ellipse cx="1179" cy="1206" rx="705" ry="146" fill="#7c86ad" opacity=".45" filter="url(#pshadow)"/>
@@ -356,37 +468,41 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
       <div data-h="rot" class="sb-h sb-rot" aria-label="旋轉"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M19 4v5h-5"/></svg></div>
       <div data-h="scale" class="sb-h sb-c sb-tl"></div><div data-h="scale" class="sb-h sb-c sb-tr"></div>
       <div data-h="scale" class="sb-h sb-c sb-bl"></div><div data-h="scale" class="sb-h sb-c sb-br"></div>
+      <div data-h="del" class="sb-h sb-del" aria-label="刪除"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
     </div>
     <svg id="guides" class="abs" width="2360" height="1655" viewBox="0 0 2360 1655" style="left:0;top:0;display:none;pointer-events:none"></svg>
   </div>
 
   <!-- EDITOR UI -->
   <div id="ui" class="layer noev ui">
-    <img class="abs" src="a/btn_reset.png" style="left:3.7px;top:41.6px;width:357px;height:153px" alt="">
-    <img class="abs" src="a/btn_undo.png" style="left:274.9px;top:41.6px;width:357px;height:153px" alt="">
-    <img class="abs" src="a/btn_ship.png" style="left:1984.2px;top:43.3px;width:357px;height:153px" alt="">
-    <button class="topbtn" id="bReset" aria-label="重來" style="left:83.5px;top:77px;width:200px;height:88px;pointer-events:auto"></button>
-    <button class="topbtn" id="bUndo" aria-label="上一步" style="left:327.6px;top:77px;width:251px;height:88px;pointer-events:auto"></button>
-    <button class="topbtn" id="bShip" aria-label="上架" style="left:2075px;top:77px;width:200px;height:88px;pointer-events:auto"></button>
+    <button class="tb2" id="bReset" aria-label="重來" style="left:84px;width:198px">重來<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12a6.5 6.5 0 1 1-1.9-4.6"/><path d="M17.5 4v4h-4"/></svg></span></button>
+    <button class="tb2" id="bUndo" aria-label="上一步" style="left:326px;width:252px">上一步<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-3"/></svg></span></button>
+    <button class="tb2" id="bShip" aria-label="上架" style="left:2076px;width:198px">上架<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></span></button>
 
     <div id="panel" class="layer noev">
-      <img class="abs" src="a/panel.png" style="left:-199.5px;top:1341.8px;width:2756px;height:383px" alt="">
-      <div id="handleZone" aria-label="收合選單"></div>
+      <div id="bar2"></div>
+      <button id="homeBtn" aria-label="類別列表"><svg viewBox="0 0 40 40"><g fill="currentColor"><circle cx="7" cy="11" r="3"/><circle cx="7" cy="20" r="3"/><circle cx="7" cy="29" r="3"/><rect x="13" y="8.6" width="23" height="4.8" rx="2.4"/><rect x="13" y="17.6" width="23" height="4.8" rx="2.4"/><rect x="13" y="26.6" width="23" height="4.8" rx="2.4"/></g></svg></button>
       <div id="menuBar"></div>
       <div id="catView" class="hide">
-        <button id="catPill"><span id="catName">水果</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
-        <button id="pgPrev" class="pg" aria-label="上一頁"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-        <div id="scroller"><div id="track"></div></div>
-        <button id="pgNext" class="pg" aria-label="下一頁"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
-        <div id="sbar"><div id="sthumb"></div></div><div id="pdots"></div>
+        <div id="catPill"><span id="catName">水果</span></div>
+        <div id="pages"><div id="track"></div></div>
+        <button id="pgNext" class="pg" aria-label="下一頁"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div id="pdots"></div>
       </div>
     </div>
 
+    <div id="dlg" class="noev"><img id="dlgBar" alt=""><img id="dlgFace" alt=""><div id="dlgTxt"></div><button id="dlgX" aria-label="收起"></button></div>
     <div id="danmaku" class="layer noev"></div>
     <div id="hint"></div>
+    <div id="star" class="noev"><img id="starC" alt=""><img id="starX" alt=""><div class="sh" data-k="tog" style="left:40px;top:40px;width:142px;height:142px"></div><div class="sh" data-k="0" style="top:129px"></div><div class="sh" data-k="1" style="top:282px"></div><div class="sh" data-k="2" style="top:442px"></div></div>
+
   </div>
 
   <div id="dragLayer" class="layer noev"></div>
+  <div id="shipM"><img class="abs" src="q/n/win_bg.webp" style="left:0;top:0;width:2360px;height:1655px" alt="">
+    <img class="abs" id="pvStand" src="q/n/win_stand.png" style="left:636px;top:1074px;width:1129px;height:747px" alt="">
+    <div id="pvCake" class="abs" style="left:0;top:0;width:2360px;height:1655px"></div>
+    <div class="row"><button id="shipNo">再想想</button><button id="shipYes">確認上架</button></div></div>
 
   <!-- REVIEW -->
   <div id="rv" class="layer" hidden>
@@ -419,20 +535,25 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 <script src="a/qrcode.js"></script>
 <script>
 /* ---------- data ---------- */
-const META = {"cake": [{"id": "cake_0", "name": "紅", "w": 688, "h": 544}, {"id": "cake_1", "name": "橘", "w": 688, "h": 544}, {"id": "cake_2", "name": "黃", "w": 689, "h": 544}, {"id": "cake_3", "name": "綠", "w": 689, "h": 544}, {"id": "cake_4", "name": "藍", "w": 689, "h": 544}, {"id": "cake_5", "name": "紫", "w": 689, "h": 544}], "drizzle": [{"id": "drizzle_0", "name": "紅", "w": 635, "h": 381}, {"id": "drizzle_1", "name": "橘", "w": 634, "h": 381}, {"id": "drizzle_2", "name": "黃", "w": 635, "h": 381}, {"id": "drizzle_3", "name": "綠", "w": 635, "h": 381}, {"id": "drizzle_4", "name": "藍", "w": 635, "h": 381}, {"id": "drizzle_5", "name": "咖啡", "w": 635, "h": 381}], "fruit": [{"id": "fruit_0", "name": "草莓", "w": 710, "h": 530, "place": "slice_0", "pw": 431, "ph": 350}, {"id": "fruit_1", "name": "櫻桃", "w": 549, "h": 520, "place": "fruit_1", "pw": 549, "ph": 520}, {"id": "fruit_2", "name": "柑橘", "w": 757, "h": 517, "place": "slice_2", "pw": 407, "ph": 312}, {"id": "fruit_3", "name": "芒果", "w": 670, "h": 471, "place": "slice_3", "pw": 367, "ph": 279}, {"id": "fruit_4", "name": "鳳梨", "w": 744, "h": 679, "place": "slice_4", "pw": 350, "ph": 307}, {"id": "fruit_5", "name": "檸檬", "w": 761, "h": 498, "place": "slice_5", "pw": 429, "ph": 331}, {"id": "fruit_6", "name": "奇異果", "w": 725, "h": 453, "place": "slice_6", "pw": 410, "ph": 381}, {"id": "fruit_7", "name": "藍莓", "w": 655, "h": 502, "place": "fruit_7", "pw": 655, "ph": 502}, {"id": "fruit_8", "name": "葡萄", "w": 534, "h": 536, "place": "fruit_8", "pw": 534, "ph": 536}], "gem": [{"id": "gem_0", "name": "6", "w": 428, "h": 607}, {"id": "gem_1", "name": "7", "w": 520, "h": 519}, {"id": "gem_2", "name": "3", "w": 576, "h": 528}, {"id": "gem_3", "name": "5", "w": 439, "h": 619}, {"id": "gem_4", "name": "2", "w": 436, "h": 535}, {"id": "gem_5", "name": "9", "w": 577, "h": 574}, {"id": "gem_6", "name": "1", "w": 535, "h": 448}, {"id": "gem_7", "name": "8", "w": 437, "h": 648}, {"id": "gem_8", "name": "4", "w": 514, "h": 522}], "flower": [{"id": "flower_0", "name": "1", "w": 609, "h": 517}, {"id": "flower_1", "name": "2", "w": 594, "h": 505}, {"id": "flower_2", "name": "3", "w": 613, "h": 680}, {"id": "flower_3", "name": "4", "w": 613, "h": 680}, {"id": "flower_4", "name": "5", "w": 586, "h": 601}, {"id": "flower_5", "name": "6", "w": 607, "h": 624}], "bow": [{"id": "bow_0", "name": "1", "w": 478, "h": 684}, {"id": "bow_1", "name": "2", "w": 478, "h": 684}, {"id": "bow_2", "name": "3", "w": 478, "h": 683}, {"id": "bow_3", "name": "4", "w": 477, "h": 683}, {"id": "bow_4", "name": "5", "w": 478, "h": 684}, {"id": "bow_5", "name": "6", "w": 478, "h": 683}], "cookie": [{"id": "cookie_0", "name": "1", "w": 653, "h": 456}, {"id": "cookie_1", "name": "2", "w": 541, "h": 575, "pieces": [["piece_1_0", 348, 343]]}, {"id": "cookie_2", "name": "3", "w": 636, "h": 468, "pieces": [["piece_2_0", 303, 239], ["piece_2_1", 304, 240], ["piece_2_2", 304, 242]]}, {"id": "cookie_3", "name": "4", "w": 665, "h": 312, "pieces": [["piece_3_0", 476, 237], ["piece_3_1", 476, 237]]}, {"id": "cookie_4", "name": "5", "w": 440, "h": 371, "pieces": [["piece_4_0", 127, 129], ["piece_4_1", 150, 125], ["piece_4_2", 130, 123], ["piece_4_3", 122, 136], ["piece_4_4", 138, 139], ["piece_4_5", 120, 137], ["piece_4_6", 130, 136], ["piece_4_7", 138, 137]]}, {"id": "cookie_5", "name": "6", "w": 545, "h": 304, "pieces": [["piece_5_0", 195, 270], ["piece_5_1", 194, 268]]}, {"id": "cookie_6", "name": "7", "w": 536, "h": 503, "pieces": [["piece_6_0", 192, 186], ["piece_6_1", 293, 184]]}, {"id": "cookie_7", "name": "8", "w": 474, "h": 435, "pieces": [["piece_7_0", 267, 232], ["piece_7_1", 255, 245]]}, {"id": "cookie_8", "name": "9", "w": 475, "h": 436, "pieces": [["piece_8_0", 215, 213], ["piece_8_1", 208, 207], ["piece_8_2", 210, 219]]}, {"id": "cookie_9", "name": "10", "w": 516, "h": 300, "pieces": [["piece_9_0", 218, 186], ["piece_9_1", 216, 129]]}, {"id": "cookie_10", "name": "11", "w": 483, "h": 454, "pieces": [["piece_10_0", 146, 146], ["piece_10_1", 147, 147], ["piece_10_2", 147, 147], ["piece_10_3", 146, 147], ["piece_10_4", 147, 147], ["piece_10_5", 146, 147]]}], "cream": [{"id": "cream_0", "name": "1", "w": 688, "h": 494}, {"id": "cream_1", "name": "2", "w": 683, "h": 495}, {"id": "cream_2", "name": "3", "w": 684, "h": 500}, {"id": "cream_3", "name": "4", "w": 663, "h": 482}, {"id": "cream_4", "name": "5", "w": 716, "h": 489}, {"id": "cream_5", "name": "6", "w": 676, "h": 474}, {"id": "cream_6", "name": "7", "w": 698, "h": 489}, {"id": "cream_7", "name": "8", "w": 709, "h": 496}], "bead": [[365, 388], [346, 402], [372, 346], [367, 338], [412, 363], [361, 393], [369, 364], [389, 363]]};
+const META = {"cake": [{"id": "cake_0", "name": "紅", "w": 688, "h": 544}, {"id": "cake_1", "name": "橘", "w": 688, "h": 544}, {"id": "cake_2", "name": "黃", "w": 689, "h": 544}, {"id": "cake_3", "name": "綠", "w": 689, "h": 544}, {"id": "cake_4", "name": "藍", "w": 689, "h": 544}, {"id": "cake_5", "name": "紫", "w": 689, "h": 544}], "drizzle": [{"id": "drizzle_0", "name": "紅", "w": 635, "h": 381}, {"id": "drizzle_1", "name": "橘", "w": 634, "h": 381}, {"id": "drizzle_2", "name": "黃", "w": 635, "h": 381}, {"id": "drizzle_3", "name": "綠", "w": 635, "h": 381}, {"id": "drizzle_4", "name": "藍", "w": 635, "h": 381}, {"id": "drizzle_5", "name": "咖啡", "w": 635, "h": 381}], "fruit": [{"id": "fruit_0", "name": "草莓", "w": 710, "h": 530, "place": "slice_0", "pw": 431, "ph": 350}, {"id": "fruit_1", "name": "櫻桃", "w": 549, "h": 520, "place": "fruit_1", "pw": 549, "ph": 520}, {"id": "fruit_2", "name": "柑橘", "w": 757, "h": 517, "place": "slice_2", "pw": 407, "ph": 312}, {"id": "fruit_3", "name": "芒果", "w": 670, "h": 471, "place": "slice_3", "pw": 367, "ph": 279}, {"id": "fruit_4", "name": "鳳梨", "w": 744, "h": 679, "place": "slice_4", "pw": 350, "ph": 307}, {"id": "fruit_5", "name": "檸檬", "w": 761, "h": 498, "place": "slice_5", "pw": 429, "ph": 331}, {"id": "fruit_6", "name": "奇異果", "w": 725, "h": 453, "place": "slice_6", "pw": 410, "ph": 381}, {"id": "fruit_7", "name": "藍莓", "w": 655, "h": 502, "place": "fruit_7", "pw": 655, "ph": 502}, {"id": "fruit_8", "name": "葡萄", "w": 534, "h": 536, "place": "fruit_8", "pw": 534, "ph": 536}], "gem": [{"id": "gem_0", "name": "6", "w": 428, "h": 607}, {"id": "gem_1", "name": "7", "w": 520, "h": 519}, {"id": "gem_2", "name": "3", "w": 576, "h": 528}, {"id": "gem_3", "name": "5", "w": 439, "h": 619}, {"id": "gem_4", "name": "2", "w": 436, "h": 535}, {"id": "gem_5", "name": "9", "w": 577, "h": 574}, {"id": "gem_6", "name": "1", "w": 535, "h": 448}, {"id": "gem_7", "name": "8", "w": 437, "h": 648}, {"id": "gem_8", "name": "4", "w": 514, "h": 522}], "flower": [{"id": "flower_0", "name": "1", "w": 609, "h": 517}, {"id": "flower_1", "name": "2", "w": 594, "h": 505}, {"id": "flower_2", "name": "3", "w": 613, "h": 680}, {"id": "flower_3", "name": "4", "w": 613, "h": 680}, {"id": "flower_4", "name": "5", "w": 586, "h": 601}, {"id": "flower_5", "name": "6", "w": 607, "h": 624}], "bow": [{"id": "bow_0", "name": "1", "w": 478, "h": 684}, {"id": "bow_1", "name": "2", "w": 478, "h": 684}, {"id": "bow_2", "name": "3", "w": 478, "h": 683}, {"id": "bow_3", "name": "4", "w": 477, "h": 683}, {"id": "bow_4", "name": "5", "w": 478, "h": 684}, {"id": "bow_5", "name": "6", "w": 478, "h": 683}], "cookie": [{"id": "cookie_0", "name": "1", "w": 653, "h": 456}, {"id": "cookie_1", "name": "2", "w": 541, "h": 575, "pieces": [["piece_1_0", 348, 343]]}, {"id": "cookie_2", "name": "3", "w": 636, "h": 468, "pieces": [["piece_2_0", 303, 239], ["piece_2_1", 304, 240], ["piece_2_2", 304, 242]]}, {"id": "cookie_3", "name": "4", "w": 665, "h": 312, "pieces": [["piece_3_0", 476, 237], ["piece_3_1", 476, 237]]}, {"id": "cookie_4", "name": "5", "w": 440, "h": 371, "pieces": [["piece_4_0", 127, 129], ["piece_4_1", 150, 125], ["piece_4_2", 130, 123], ["piece_4_3", 122, 136], ["piece_4_4", 138, 139], ["piece_4_5", 120, 137], ["piece_4_6", 130, 136], ["piece_4_7", 138, 137]]}, {"id": "cookie_5", "name": "6", "w": 545, "h": 304, "pieces": [["piece_5_0", 195, 270], ["piece_5_1", 194, 268], ["piece_5_2", 195, 270]]}, {"id": "cookie_6", "name": "7", "w": 536, "h": 503, "pieces": [["piece_6_0", 285, 296], ["piece_6_1", 450, 296]]}, {"id": "cookie_7", "name": "8", "w": 474, "h": 435, "pieces": [["piece_7_0", 267, 232], ["piece_7_1", 255, 245], ["piece_7_2", 255, 245]]}, {"id": "cookie_8", "name": "9", "w": 475, "h": 436, "pieces": [["piece_8_0", 215, 213], ["piece_8_1", 208, 207], ["piece_8_2", 210, 219]]}, {"id": "cookie_9", "name": "10", "w": 516, "h": 300, "pieces": [["piece_9_0", 218, 186], ["piece_9_1", 216, 129], ["piece_9_2", 216, 129]]}, {"id": "cookie_10", "name": "11", "w": 483, "h": 454, "pieces": [["piece_10_0", 146, 146], ["piece_10_1", 147, 147], ["piece_10_2", 147, 147], ["piece_10_3", 146, 147], ["piece_10_4", 147, 147], ["piece_10_5", 146, 147]]}], "cream": [{"id": "cream_0", "name": "1", "w": 688, "h": 494}, {"id": "cream_1", "name": "2", "w": 683, "h": 495}, {"id": "cream_2", "name": "3", "w": 684, "h": 500}, {"id": "cream_3", "name": "4", "w": 663, "h": 482}, {"id": "cream_4", "name": "5", "w": 716, "h": 489}, {"id": "cream_5", "name": "6", "w": 676, "h": 474}, {"id": "cream_6", "name": "7", "w": 698, "h": 489}, {"id": "cream_7", "name": "8", "w": 709, "h": 496}], "bead": [[365, 388], [346, 402], [372, 346], [367, 338], [412, 363], [361, 393], [369, 364], [389, 363], [381, 405], [381, 405], [380, 405], [381, 405], [381, 405]]};
 const K_MENU = 0.23, K_GEM = 0.155, K_PLACE = 0.3;
 const CK = {cx:1179, ty:567, rx:522, ry:127, by:1111};
 const CATS = [
   {key:'cake',   label:'蛋糕胚', mode:'color'},
   {key:'drizzle',label:'淋醬',   mode:'color'},
+  {key:'cream',  label:'奶油',   mode:'cream'},
   {key:'fruit',  label:'水果',   mode:'drag'},
   {key:'gem',    label:'寶石',   mode:'drag'},
-  {key:'flower', label:'花朵',   mode:'drag'},
   {key:'bow',    label:'蝴蝶結', mode:'drag'},
   {key:'cookie', label:'餅乾&糖果', mode:'drag'},
-  {key:'cream',  label:'奶油',   mode:'cream'},
+  {key:'flower', label:'花朵',   mode:'drag'},
 ];
-const TAB_X = [368,594,795,997,1198,1425,1723,1994];
+const TAB_X = [388,632,850,1068,1286,1530,1844,2134];
+// ver.261130: each result type gets its own three "special" materials in the star panel on the left
+const SPMETA={sp_rasp:[589,591],sp_cran:[518,539],sp_oreo:[531,522],sp_sprk:[616,463],sp_chip:[463,649],sp_mcook:[576,516],sp_mchoc:[513,603],sp_grape:[542,411],sp_lemon:[508,471]};
+const SPECIAL={R:['sp_rasp','sp_cran',{cream:8}],H:['sp_oreo','sp_sprk',{cream:9}],P:[{caramel:1},'sp_chip',{cream:10}],M:['sp_mcook','sp_mchoc',{cream:11}],C:['sp_grape','sp_lemon',{cream:12}]};
+const SP_NAME={sp_rasp:'覆盆莓',sp_cran:'蔓越莓',sp_oreo:'Oreo',sp_sprk:'巧克力米',sp_chip:'巧克力碎片',sp_mcook:'抹茶餅乾',sp_mchoc:'抹茶巧克力',sp_grape:'葡萄柚',sp_lemon:'檸檬片'};
+let CARAMEL=null;
 const LINES = {
   fruit:['草莓一直都是人氣王。','加點芒果，最近很受歡迎喔。','大家都愛用藍莓點綴。','清爽系的檸檬也很吸睛。'],
   cake:['紅色系，看起來更有存在感。','暖橘色最近很受歡迎。','黃色讓蛋糕更亮眼。','綠色系，很多人都在選。','想要吸睛？試試紫色吧。'],
@@ -590,7 +711,7 @@ function paintCream(){
     setA(el,'href',v[0]);setA(el,'x',v[1]);setA(el,'y',v[2]);setA(el,'width',v[3]);setA(el,'height',v[4])});
 }
 /* ladyfingers standing side by side around the front of the cake */
-const FINGER_H=(CK.by-CK.ty)+30, FINGER_W=FINGER_H*137/363;
+const FINGER_H=((CK.by-CK.ty)+30)*.7, FINGER_W=FINGER_H*137/363;
 const SLOTS=(()=>{const out=[],wAt=x=>FINGER_W*Math.max(.28,Math.sqrt(Math.max(0,1-((x-CK.cx)/CK.rx)**2)));
   const lim=CK.rx*.985;let xs=[CK.cx];
   let x=CK.cx;for(let guard=0;guard<60;guard++){const w=wAt(x);let nx=x+w*.92;nx=x+(w+wAt(nx))/2*.92;if(nx>CK.cx+lim)break;xs.push(nx);xs.unshift(2*CK.cx-nx);x=nx}
@@ -685,15 +806,19 @@ function paintHint(){
   const h=$('hint');let t='';
   if(arm&&!shipping){
     if(arm.kind==='item')t='點一下蛋糕，把它放上去';
-    else if(arm.kind==='cream')t=arm.mode==='free'?'用手指在蛋糕上畫，擠出奶油':'手指沿著虛線滑過去，奶油就會排好';
-    else if(arm.kind==='finger')t=arm.mode==='free'?'點一下蛋糕，放上一根手指餅乾':'手指沿著蛋糕側面的虛線滑過去';
+    else if(arm.kind==='cream')t=arm.mode==='free'?'用手指在蛋糕上畫，擠出奶油':'手指沿著虛線畫過去，奶油就會擠上去';
+    else if(arm.kind==='finger')t=arm.mode==='free'?'點一下蛋糕，放上一根手指餅乾':'手指沿著蛋糕側面的虛線畫過去';
   }
   h.textContent=t;h.classList.toggle('on',!!t);
 }
 const PBAG={}; // shuffled bag per candy so each colour appears equally often
-function placeSpec(i){const it=META[curCat.key][i];
+function placeSpec(i){if(typeof i==='string'){const [w,h]=SPMETA[i];return {src:i,w:w*K_PLACE,h:h*K_PLACE}}
+  const it=META[curCat.key][i];
   // candy that shows several pieces in the menu goes onto the cake one piece at a time, picked at random
-  if(it.pieces&&it.pieces.length){const bag=PBAG[it.id]=(PBAG[it.id]&&PBAG[it.id].length)?PBAG[it.id]:[...it.pieces].sort(()=>Math.random()-.5);const [src,pw,ph]=bag.pop();
+  if(it.pieces&&it.pieces.length){let bag=PBAG[it.id];
+    if(!bag||!bag.length){const last=PBAG['_'+it.id];bag=[...it.pieces];for(let k=bag.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[bag[k],bag[j]]=[bag[j],bag[k]]}
+      if(bag.length>1&&bag[bag.length-1][0]===last){const t=bag[0];bag[0]=bag[bag.length-1];bag[bag.length-1]=t}PBAG[it.id]=bag}
+    const [src,pw,ph]=bag.pop();PBAG['_'+it.id]=src;
     let k=K_PLACE*1.2;if(Math.max(pw,ph)*k<80)k=80/Math.max(pw,ph);return {src,w:pw*k,h:ph*k};}
   const src=it.place||it.id, w=(it.pw||it.w)*K_PLACE, h=(it.ph||it.h)*K_PLACE;return {src,w,h};}
 function addItem(sp,p,tint){
@@ -705,7 +830,7 @@ $('tapL').addEventListener('pointerdown',e=>{
   if(shipping)return;const p=toStage(e);closePalette();
   if(!arm||!inCake(p.x,p.y)){if(sel!=null){sel=null;paintSel()}return}
   if(arm.kind==='item'){addItem(placeSpec(arm.i),p,arm.tint);return}
-  if(arm.kind==='finger'){const pc=META.cookie[FINGER_ITEM].pieces[0];addItem({src:pc[0],w:pc[1]*K_PLACE*1.2,h:pc[2]*K_PLACE*1.2},p);return}
+  if(arm.kind==='finger'){const pc=META.cookie[FINGER_ITEM].pieces[0];addItem({src:pc[0],w:pc[1]*K_PLACE*1.2*.7,h:pc[2]*K_PLACE*1.2*.7},p);return}
   if(arm.kind==='cream'&&arm.mode==='free'){
     sel=null;paintSel();
     stroke={before:snap(),id:e.pointerId,last:p,pipe:{id:arm.i,pts:[[p.x,p.y]]}};state.pipes.push(stroke.pipe);paintCream();
@@ -756,56 +881,44 @@ function guideDown(e){
 $('guides').addEventListener('pointermove',e=>{if(!trace||e.pointerId!==trace.id)return;const p=toStage(e);
   if(Math.hypot(p.x-trace.p0.x,p.y-trace.p0.y)>20)trace.moved=true;fillNear(trace.row,p)});
 $('guides').addEventListener('pointerup',e=>{if(!trace||e.pointerId!==trace.id)return;const t=trace;trace=null;
-  if(!t.moved){ // a quick tap fills the whole dashed area
-    const map=t.row==='finger'?state.fingers:state.cream[t.row];slotsOf(t.row).forEach((_,i)=>map[i]=t.row==='finger'?true:arm.i)}
   if(snap()!==t.before)commit(t.before);render()});
 
-/* ---------- menu ---------- */
-let curCat=null, lastTab=null;
+/* ---------- menu (ver.261130: one white bar; HOME lists the categories, a category shows up to 6 items per page) ---------- */
+let curCat=null, lastTab=null, curPage=0;
 const menuBar=$('menuBar');
 CATS.forEach((c,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=c.label;
-  b.style.left=(TAB_X[i]-187)+'px';b.addEventListener('click',()=>openCat(i));menuBar.appendChild(b);});
+  b.style.left=TAB_X[i]+'px';b.addEventListener('click',()=>openCat(i));menuBar.appendChild(b);});
 function setTabs(i){[...menuBar.children].forEach((b,k)=>b.classList.toggle('on',k===i));}
 function openCat(i){
   if(shipping)return;
-  lastTab=i;setTabs(i);closePalette();
-  setTimeout(()=>{curCat=CATS[i];arm=null;sel=null;buildTrack();menuBar.classList.add('hide');$('catView').classList.remove('hide');render();},260);
+  lastTab=i;setTabs(i);closePalette();curPick=null;
+  setTimeout(()=>{curCat=CATS[i];arm=null;sel=null;curPage=0;buildTrack();menuBar.classList.add('hide');$('catView').classList.remove('hide');$('panel').classList.add('incat');render();},200);
 }
-$('catPill').addEventListener('click',()=>{closePalette();curCat=null;arm=null;$('catView').classList.add('hide');menuBar.classList.remove('hide');setTabs(lastTab);render();});
-const sc=$('scroller');
+function goHome(){closePalette();curCat=null;arm=null;$('catView').classList.add('hide');menuBar.classList.remove('hide');$('panel').classList.remove('incat');setTabs(lastTab);render()}
+$('homeBtn').addEventListener('click',()=>{if(shipping)return;if(curCat)goHome()});
+const PER=6;let CELLW=270;
 function buildTrack(){
   const tr=$('track');tr.innerHTML='';$('catName').textContent=curCat.label;
-  const list=META[curCat.key],k=curCat.key==='gem'?K_GEM:K_MENU;
-  list.forEach((it,i)=>{
-    if(i){const s=document.createElement('div');s.className='sep';tr.appendChild(s)}
-    const d=document.createElement('button');d.className='item';d.dataset.i=i;d.setAttribute('aria-label',curCat.label+' '+(i+1));
-    const im=document.createElement('img');im.src=`a/${it.id}.png`;im.alt='';
-    im.style.width=it.w*k+'px';im.style.height=it.h*k+'px';d.appendChild(im);
-    d.addEventListener('click',()=>tapItem(i,d));
-    tr.appendChild(d);
-  });
-  const right=188+$('catPill').offsetWidth+14;
-  $('pgPrev').style.left=right+'px';
-  sc.style.left=(right+88)+'px';sc.style.width=(2124-right-88)+'px';
-  sc.scrollLeft=0;requestAnimationFrame(updPager);
+  const list=META[curCat.key],k=curCat.key==='gem'?K_GEM:K_MENU,pages=Math.ceil(list.length/PER);
+  const x0=Math.max(560,270+$('catPill').offsetWidth+40);CELLW=(2165-x0)/PER;$('pages').style.left=x0+'px';$('pages').style.width=CELLW*PER+'px';
+  for(let pg=0;pg<pages;pg++){const P=document.createElement('div');P.className='pgv';P.dataset.p=pg;
+    list.slice(pg*PER,pg*PER+PER).forEach((it,j)=>{const i=pg*PER+j;
+      if(j){const sp=document.createElement('div');sp.className='sep';sp.style.left=(j*CELLW)+'px';P.appendChild(sp)}
+      const d=document.createElement('button');d.className='item';d.dataset.i=i;d.setAttribute('aria-label',curCat.label+' '+(i+1));d.style.left=(j*CELLW)+'px';d.style.width=CELLW+'px';
+      const im=document.createElement('img');let w=it.w*k,h=it.h*k;
+      if(curCat.key==='cake'){im.src=`a/cakem_${i}.png`;w=752*.2;h=608*.2}else im.src=`a/${it.id}.png`;
+      const f=Math.min(1,(CELLW-40)/w,150/h);im.style.width=w*f+'px';im.style.height=h*f+'px';im.alt='';d.appendChild(im);
+      d.addEventListener('click',()=>tapItem(i,d));P.appendChild(d)});
+    tr.appendChild(P)}
+  showPage(curPage,true);
 }
-// paging with arrow buttons instead of swiping (swiping kept firing taps by accident)
-function page(dir){const step=Math.max(300,sc.clientWidth-120);sc.scrollTo({left:sc.scrollLeft+dir*step,behavior:'smooth'})}
-$('pgPrev').onclick=()=>page(-1);$('pgNext').onclick=()=>page(1);
-function updPager(){
-  const w=sc.scrollWidth,v=sc.clientWidth,max=w-v,more=max>2;
-  $('pgPrev').classList.toggle('on',more&&sc.scrollLeft>2);
-  $('pgNext').classList.toggle('on',more&&sc.scrollLeft<max-2);
-  sc.classList.toggle('fadeR',more&&sc.scrollLeft<max-2);sc.classList.toggle('fadeL',more&&sc.scrollLeft>2);
-  const T=1644,tw=Math.max(160,T*Math.min(1,v/w)),x=more?(T-tw)*sc.scrollLeft/max:0;
-  $('sthumb').style.width=tw+'px';$('sthumb').style.left=x+'px';$('sbar').style.opacity=more?1:0;
-  // small page dots: ● ○ on the first page, ● ● on the second
-  const step=Math.max(300,v-120),pages=more?1+Math.ceil((max-2)/step):1,cur=!more?0:sc.scrollLeft>=max-2?pages-1:Math.min(pages-1,Math.round(sc.scrollLeft/step));
-  const pd=$('pdots');pd.style.left='1180px';
-  pd.innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<i class="${i===cur?'f':''}"></i>`).join(''):'';
-}
-sc.addEventListener('scroll',updPager,{passive:true});
+function showPage(pg,now){const tr=$('track'),pages=tr.children.length;curPage=pg;
+  [...tr.children].forEach((P,k)=>{P.classList.toggle('on',k===pg)});
+  const nx=$('pgNext');nx.classList.toggle('on',pages>1);nx.classList.toggle('back',pages>1&&pg===pages-1);
+  $('pdots').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<i class="${i===pg?'f':''}"></i>`).join(''):''}
+$('pgNext').onclick=()=>{const n=$('track').children.length;if(n>1){closePalette();showPage((curPage+1)%n)}};
 function refreshOn(){
+  starOn();
   if(!curCat)return;
   document.querySelectorAll('#track .item').forEach(d=>{const i=+d.dataset.i,k=curCat.key;let on=false;
     if(k==='cake')on=state.cake.fam===i;
@@ -815,7 +928,7 @@ function refreshOn(){
 }
 function tapItem(i,el){
   if(shipping)return;
-  const k=curCat.key;sel=null;
+  const k=curCat.key;sel=null;curPick={cat:k,i};
   if(k==='cake'||k==='drizzle'){openPalette(k,i,el);return}
   if(k==='cream'){openModePick('cream',i,el);return}
   if(k==='cookie'&&i===FINGER_ITEM){openModePick('finger',i,el);return}
@@ -823,6 +936,37 @@ function tapItem(i,el){
   const same=arm&&arm.kind==='item'&&arm.i===i;closePalette();
   arm=same?null:{kind:'item',i};render();
 }
+
+/* ---------- star panel: the three special materials of the visitor's result type ---------- */
+const STAR=$('star');let starT=null;
+function setStar(T){starT=T&&SPECIAL[T]?T:'R';$('starC').src=`a/star_${starT}.png`;$('starX').src=`a/starx_${starT}.png`;STAR.classList.add('on');STAR.classList.remove('open')}
+function starOn(){if(!starT)return;STAR.querySelectorAll('.sh:not([data-k=tog])').forEach(h=>{const sp=SPECIAL[starT][+h.dataset.k];let on=false;
+  if(typeof sp==='string')on=!!arm&&arm.kind==='item'&&arm.i===sp;
+  else if(sp.cream!=null)on=!!arm&&arm.kind==='cream'&&arm.i===sp.cream;
+  else if(sp.caramel)on=!!state.drizzle&&state.drizzle.fam==='caramel';
+  h.classList.toggle('on',on)})}
+STAR.querySelectorAll('.sh').forEach(h=>h.addEventListener('click',e=>{if(shipping)return;e.stopPropagation();const k=h.dataset.k;
+  if(k==='tog'){closePalette();STAR.classList.toggle('open');if(!STAR.classList.contains('open')&&arm&&(typeof arm.i==='string'||arm.i>=8)){arm=null;render()}return}
+  const sp=SPECIAL[starT][+k];sel=null;curPick={cat:'special',i:typeof sp==='string'?sp:sp.cream!=null?'c'+sp.cream:'caramel'};
+  if(typeof sp==='string'){const same=arm&&arm.kind==='item'&&arm.i===sp;closePalette();arm=same?null:{kind:'item',i:sp};render();return}
+  if(sp.cream!=null){openModePick('cream',sp.cream,h);return}
+  if(sp.caramel){closePalette();commit(snap());if(!CARAMEL)CARAMEL={...hex2hsl('#b8642a'),fam:'caramel'};
+    state.drizzle=state.drizzle&&state.drizzle.fam==='caramel'?null:{...CARAMEL};arm=null;render()}
+}));
+
+/* ---------- clerk dialog: 3 s on, 3 s off, a random line / face / colour each time ---------- */
+const CLERK=['提醒你一下，這份蛋糕等等就要放進櫥窗展示囉！','你的蛋糕快完成了，等等會有很多客人看見它喔！','已經有客人在期待今天的櫥窗新品了呢！','再過一下，你的作品就要正式和大家見面囉！','等等經過店門口的客人，都能欣賞到你的蛋糕喔！','這可是你親手製作的蛋糕，要好好想想怎麼呈現呢！','你希望客人第一眼就注意到蛋糕的哪個部分呢？','如果只能看一眼，你希望大家記住這份蛋糕的什麼特色呢？','這份蛋糕會是大家對你的第一印象呢！','你覺得這樣的裝飾，能讓客人留下深刻印象嗎？','要不要再想想，怎麼讓你的蛋糕更吸引目光呢？','如果是你路過櫥窗，會想多看這份蛋糕一眼嗎？'];
+const DLG_COL={r:'#bb3238',p:'#4f4996',g:'#8aa83a',y:'#d98a1c',t:'#4fa3ab'};
+let dlgT=null,dlgLast={},dlgOn=false;
+const rpick=(arr,key)=>{let v;do{v=arr[Math.floor(Math.random()*arr.length)]}while(arr.length>1&&v===dlgLast[key]);dlgLast[key]=v;return v};
+function dlgShow(){if(shipping)return;const c=rpick(Object.keys(DLG_COL),'c');
+  $('dlgBar').src=`a/dlg_${c}.png`;$('dlgFace').src=`a/face_${rpick([0,1,2],'f')}.png`;const t=$('dlgTxt');t.textContent=rpick(CLERK,'t');t.style.color=DLG_COL[c];
+  t.style.fontSize='46px';$('dlg').classList.add('on');dlgOn=true;requestAnimationFrame(()=>{if(t.scrollWidth>1640)t.style.fontSize=46*1640/t.scrollWidth+'px'});
+}
+function dlgHide(){$('dlg').classList.remove('on');dlgOn=false}
+function dlgStart(first=1500){clearTimeout(dlgT);dlgT=setTimeout(dlgShow,first)}
+function dlgStop(){clearTimeout(dlgT);dlgHide()}
+$('dlgX').addEventListener('click',e=>{e.stopPropagation();dlgHide();dlgMuteUntil=performance.now()+20000});
 
 /* ---------- pop-ups (colour palette, bow colours, free/dashed choice) ---------- */
 let pop=null;
@@ -836,6 +980,7 @@ function newPop(el,html,key,cls=''){
   pop=document.createElement('div');pop.className='pop '+cls;pop._key=key;pop.innerHTML=html;
   $('ui').appendChild(pop);pop.addEventListener('pointerdown',e=>e.stopPropagation());
   const r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect();
+  if(el.closest('#star')){const cy=(r.top+r.height/2-sr.top)/SC;pop.classList.add('side');pop.style.left='300px';pop.style.top=clamp(cy-pop.offsetHeight/2,40,1380-pop.offsetHeight)+'px';pop.style.setProperty('--arrowY',clamp(cy-parseFloat(pop.style.top),60,pop.offsetHeight-60)+'px');const d=pop.querySelector('.done');if(d)d.onclick=closePalette;return pop}
   const cx=(r.left+r.width/2-sr.left)/SC, W=pop.offsetWidth;
   const left=clamp(cx-W/2,30,2360-W-30);pop.style.left=left+'px';
   pop.style.top=(1440-pop.offsetHeight-30)+'px';pop.style.setProperty('--arrow',clamp(cx-left,60,W-60)+'px');
@@ -870,15 +1015,20 @@ function openPalette(kind,i,el){
   bindField(p.querySelector('.field'),(fx,fy)=>{c.h=f.h0+fx*(f.h1-f.h0);c.s=f.s;c.l=LT-fy*(LT-LB);set()});
   set();
 }
+const MODE_HINTED={};
 function openModePick(kind,i,el){
   const name=kind==='cream'?'奶油':'手指餅乾';
   const freeTxt=kind==='cream'?'用手指在蛋糕上畫，想擠哪裡就擠哪裡':'點蛋糕放上一根，可以拖曳、調整大小和角度';
-  const guideTxt=kind==='cream'?'沿著蛋糕上的虛線滑過去，奶油會整齊排好':'沿著蛋糕側面的虛線滑過去，手指餅乾會直立排成一圈';
+  const guideTxt=kind==='cream'?'用手指沿著蛋糕上的虛線畫，奶油會擠在你畫過的地方':'用手指沿著蛋糕側面的虛線畫，手指餅乾會一根根立起來';
   const p=newPop(el,`<h2>${name}・要怎麼裝飾？</h2>
     <div class="modes"><button class="mode" data-m="free"><b>自由裝飾</b><span>${freeTxt}</span></button>
     <button class="mode" data-m="guide"><b>使用虛線</b><span>${guideTxt}</span></button></div>`,'mode'+kind+i,'wide');
   if(!p)return;
   p.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{arm={kind,i,mode:b.dataset.m};closePalette();sel=null;render()});
+  {const ms=[...p.querySelectorAll('.mode')],hand=document.createElement('div');hand.className='qhand';hand.innerHTML=HAND_SVG;
+    hand.style.cssText='width:96px;height:96px;animation:none;transition:left .8s ease-in-out,top .8s;top:'+(ms[0].offsetTop+ms[0].offsetHeight-70)+'px';p.appendChild(hand);let n=0;
+    const tick=()=>{if(!p.isConnected)return clearInterval(iv);ms.forEach((m,k)=>m.classList.toggle('glow',k===n%2));const m=ms[n%2];hand.style.left=(m.offsetLeft+m.offsetWidth/2)+'px';n++};
+    tick();const iv=setInterval(tick,1500);ms.forEach(m=>m.addEventListener('pointerdown',()=>{clearInterval(iv);hand.remove()}))}
 }
 /* bows: plain ones get a colour palette, dotted and plaid ones get ready-made colour sets */
 const BOW_KIND=['dot','dot','plain','plain','plaid','plaid'];
@@ -974,40 +1124,85 @@ function swipe(el,onUp,onDown,onTap){
     if(dy<-25)onUp&&onUp();else if(dy>25)onDown&&onDown();else onTap&&onTap();});
 }
 const panel=$('panel');
-swipe($('handleZone'),()=>panel.classList.remove('collapsed'),()=>{closePalette();panel.classList.add('collapsed')},()=>{closePalette();panel.classList.toggle('collapsed')});
 
 /* marquee: every 10 s show for 3 s until the cake is shipped */
 let mqTimer=null,mqHide=null,lastLine='';
+/* ---------- ver.261204 suggestion lines: one line under the clerk dialog, tied to what the visitor is choosing ---------- */
+// gen = general lines for the category; items[i] = lines for that menu item (cake/drizzle: colour family)
+const DMS={
+  fruit:{items:{
+    0:['草莓一直都是人氣王。','放上草莓，客人一眼就會注意到。'],1:['櫻桃點綴，看起來好精緻。','一顆紅櫻桃，最近很多人在放。'],
+    2:['柳橙片讓蛋糕看起來好清爽。','橘色水果，最近很受歡迎喔。'],3:['加點芒果，最近很受歡迎喔。','芒果的顏色好明亮，很吸睛。'],
+    4:['鳳梨塊，夏天感一下就出來了。','熱帶風的鳳梨，很多人都喜歡。'],5:['清爽系的檸檬也很吸睛。','檸檬片讓蛋糕更有清新感。'],
+    6:['奇異果的綠色好特別。','切開的奇異果，看起來超新鮮。'],7:['大家都愛用藍莓點綴。','藍莓點一點，就很有質感。'],
+    8:['紫葡萄讓蛋糕更有層次。','一串葡萄，看起來好豐盛。']}},
+  gem:{items:{
+    0:['粉紅色寶石，看起來好夢幻。'],1:['紅寶石很有存在感。'],2:['金黃色寶石，讓蛋糕更貴氣。'],3:['橘色寶石，溫暖又亮眼。'],
+    4:['綠寶石，低調又有質感。'],5:['湖水綠寶石，最近很有人氣。'],6:['這顆鑽石放上去，目光很難移開。'],7:['藍色水晶，看起來好清透。'],8:['紫色寶石，神秘感十足。']}},
+  bow:{items:{
+    0:['點點款，看起來更活潑。'],1:['粉色點點，甜美度滿分。'],2:['素色款，簡單又有質感。'],3:['橘色緞帶，溫柔又顯眼。'],
+    4:['格紋款，最近很有人氣。'],5:['彩色格紋，看起來好熱鬧。']}},
+  cookie:{items:{
+    0:['加根脆笛酥，畫面更豐富。'],1:['手指餅乾圍一圈，很有專業感。'],2:['馬卡龍可是人氣裝飾。'],3:['巧克力棒，經典又耐看。'],
+    4:['彩色糖珠，閃閃的好可愛。'],5:['小熊軟糖，大家看了都會笑。'],6:['蟲蟲軟糖，好玩又特別。'],7:['愛心糖也很受歡迎喔。'],
+    8:['星星糖，讓蛋糕更亮眼。'],9:['彩色豆豆糖，大家都愛用。'],10:['巧克力豆，顏色好繽紛。']}},
+  flower:{items:{
+    0:['玫瑰一直都很受歡迎。'],1:['粉色玫瑰，看起來更甜美。'],2:['桃紅色小蒼蘭，很難不注意。'],3:['淡黃色小花，看起來好溫暖。'],
+    4:['白色洋甘菊，簡單又清新。'],5:['紫色小花，很有自己的風格。']}},
+  cream:{items:{
+    0:['這款擠花最常被選。'],1:['螺旋擠花，看起來好蓬鬆。'],2:['花形擠花，很有層次。'],3:['小星星擠花，細緻又可愛。'],
+    4:['波浪擠花，最近很流行。'],5:['水滴擠花，簡單又乾淨。'],6:['圓圓的擠花，看起來好柔軟。'],7:['這款擠花很有店裡的感覺。']}},
+  cake:{items:{
+    0:['紅色系，看起來更有存在感。'],1:['暖橘色最近很受歡迎。'],2:['黃色讓蛋糕更亮眼。'],3:['綠色系，很多人都在選。'],4:['藍色系，看起來好清爽。'],5:['想要吸睛？試試紫色吧。']}},
+  drizzle:{items:{
+    0:['紅色淋醬，視覺效果很強。'],1:['橙色系，讓人一眼就看見。'],2:['黃色淋醬，明亮又搶眼。'],3:['綠色系也是熱門選擇。'],4:['藍色淋醬，很少見又特別。'],5:['咖啡色，經典又耐看。']}},
+  special:{items:{
+    sp_rasp:['覆盆莓酸酸甜甜，好多人都在加。'],sp_cran:['蔓越莓紅紅的，看起來好有精神。'],sp_oreo:['Oreo一放上去，大家都認得。'],sp_sprk:['巧克力米撒一撒，熱鬧又可愛。'],
+    sp_chip:['巧克力碎片，讓蛋糕更香濃。'],sp_mcook:['抹茶餅乾，很有日系感。'],sp_mchoc:['抹茶巧克力，微苦又迷人。'],sp_grape:['血橙片的顏色好亮眼。'],sp_lemon:['柳丁片讓蛋糕看起來好清爽。'],
+    caramel:['焦糖淋醬，看起來好香。'],c8:['莓果鮮奶油，粉粉的好甜美。'],c9:['巧克力鮮奶油，濃郁又經典。'],c10:['布丁鮮奶油，看起來好滑順。'],c11:['抹茶鮮奶油，清爽又特別。'],c12:['柑橘鮮奶油，香香的好清新。']}},
+};
+// what an item line suggests (used to see whether a line "influenced" the visitor on the review screens)
+const DM_TGT={};
+Object.entries(DMS).forEach(([k,v])=>Object.entries(v.items||{}).forEach(([i,ls])=>ls.forEach(t=>{
+  DM_TGT[t]=k==='special'?(/^sp_/.test(i)?new RegExp(`^${i}$`):null):k==='cake'||k==='drizzle'?+i:k==='fruit'?new RegExp(`^(fruit|slice)_${i}$`):k==='cookie'?new RegExp(`^(cookie_${i}|piece_${i}_\\d+${+i===1?'|finger':''})$`):new RegExp(`^${k}_${i}$`)})));
+let curPick=null;   // {cat,i}: the menu item the visitor last tapped in the open category
+function dmContext(){
+  if(arm&&arm.kind==='item'&&typeof arm.i==='string')return {cat:'special',i:arm.i};
+  if(arm&&arm.kind==='cream'&&arm.i>=8)return {cat:'special',i:'c'+arm.i};
+  if(curPick&&curPick.cat==='special')return {cat:'special',i:curPick.i};
+  if(!curCat)return null;const k=curCat.key;
+  if(curPick&&curPick.cat===k)return {cat:k,i:curPick.i};
+  return {cat:k};
+}
 function pickLine(){
-  let pool;if(curCat&&LINES[curCat.key])pool=LINES[curCat.key];else pool=Object.values(LINES).flat();
-  let t;do{t=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&t===lastLine);lastLine=t;return t;
+  const c=dmContext();let pool,cat;
+  // no "general" lines: an item that was tapped gets its own lines; otherwise a random item of the open category (or of any category)
+  if(c){cat=c.cat;const D=DMS[cat].items;pool=c.i!=null&&D[c.i]?D[c.i]:Object.values(D).flat()}
+  else{const ks=Object.keys(DMS).filter(k=>k!=='special');cat=ks[Math.floor(Math.random()*ks.length)];pool=Object.values(DMS[cat].items).flat()}
+  let t;do{t=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&t===lastLine);lastLine=t;
+  return {t,cat};
 }
-let lastMq=-1;
-// a wave of bullet comments: one suggestion line, many copies drifting right→left in different lanes
-// suggestion lines are shown without punctuation: commas become a space, the final full stop goes
 const dmText=t=>t.replace(/[，、；：！？。!?,.]+$/,'').replace(/[，、；：！？。!?,.]+/g,'　');
-const DM_LANES=[214,278,384,456,528,600,672,744,816,888,960];
-const DM_COL=['#c84f58','#7464bf','#5a8a2c','#2f86a3','#c28418'];
-let dmTimers=[];
-function showMarquee(){if(shipping)return;const text=pickLine();
-  let k;do{k=Math.floor(Math.random()*5)}while(k===lastMq);lastMq=k;
-  mqLog.push({t:performance.now(),text,k,cat:curCat&&LINES[curCat.key]?curCat.key:lineCat(text)});
-  const box=$('danmaku');box.classList.remove('fade');
-  // one lane above the cake: the same line runs through three times, one after another
-  const DUR=11000,GAP=620,Y=258;
-  const probe=document.createElement('div');probe.className='dm';probe.textContent=dmText(text);probe.style.visibility='hidden';box.appendChild(probe);
-  const w=probe.offsetWidth;probe.remove();const speed=(2380+w+20)/DUR;
-  [0,1,2].forEach(n=>{dmTimers.push(setTimeout(()=>{if(shipping)return;
-    const d=document.createElement('div');d.className='dm';d.textContent=dmText(text);d.style.color=DM_COL[k];
-    d.style.top=(Y-38)+'px';box.appendChild(d);
-    d.animate([{transform:'translateX(2380px)'},{transform:`translateX(${-w-20}px)`}],{duration:DUR,easing:'linear'}).finished.then(()=>d.remove(),()=>d.remove());
-  },n*(w+GAP)/speed))});
-}
-function hideMarquee(){const box=$('danmaku');box.classList.add('fade');dmTimers.forEach(clearTimeout);dmTimers=[];
-  setTimeout(()=>{if(box.classList.contains('fade'))box.innerHTML=''},650)}
-function startMarquee(){stopMarquee();$('danmaku').classList.remove('fade');mqFirst=setTimeout(()=>{showMarquee();mqTimer=setInterval(showMarquee,15000)},10000)}
-let mqFirst=null;
-function stopMarquee(){clearInterval(mqTimer);clearTimeout(mqFirst);hideMarquee();}
+let dmCur=null;
+function dmShow(){if(shipping)return;const {t,cat}=pickLine();
+  mqLog.push({t:performance.now(),text:t,k:0,cat});
+  const box=$('danmaku');box.innerHTML='';const line=document.createElement('div');line.className='dm1';
+  [...dmText(t)].forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;line.appendChild(s);
+    s.animate([{transform:'scaleY(0)'},{transform:'scaleY(1.35)',offset:.55},{transform:'scaleY(.9)',offset:.8},{transform:'scaleY(1)'}],{duration:520,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'})});
+  box.appendChild(line);dmCur=line}
+function dmHide(){const line=dmCur;dmCur=null;if(!line)return;
+  const ch=[...line.children],n=ch.length;
+  ch.forEach((s,i)=>s.animate([{transform:'scaleY(1)'},{transform:'scaleY(1.25)',offset:.3},{transform:'scaleY(0)'}],{duration:360,easing:'ease-in',fill:'forwards'}));
+  setTimeout(()=>line.remove(),420)}
+// clerk dialog and suggestion line take turns: dialog 3 s → line 3 s → dialog 3 s …
+let cycT=null,cycPhase=0,dlgMuteUntil=0;
+function cycStep(){if(shipping)return;
+  if(cycPhase%2===0){if(performance.now()>=dlgMuteUntil)dlgShow();cycT=setTimeout(()=>{dlgHide();cycT=setTimeout(cycStep,450)},3000)}
+  else{dmShow();cycT=setTimeout(()=>{dmHide();cycT=setTimeout(cycStep,450)},3000)}
+  cycPhase++}
+function startMarquee(){stopMarquee();cycPhase=0;cycT=setTimeout(cycStep,1500)}
+function stopMarquee(){clearTimeout(cycT);dlgHide();dmHide();}
+function hideMarquee(){dmHide()}
 
 /* ---------- sound ---------- */
 // (a receipt link opened on a phone never loads the 4 MB music file)
@@ -1043,12 +1238,15 @@ let quizType=null,opT=[],undoN=0,mqLog=[],lastSum=null,skipTrack=false;
 const markOp=()=>{if(quizDone&&ready&&!shipping&&!RECEIPT){const t=performance.now();if(!opT.length||t-opT[opT.length-1]>150)opT.push(t)}};
 ['pointerdown','pointerup'].forEach(ev=>addEventListener(ev,markOp,true));
 addEventListener('pointermove',e=>{if(e.buttons||e.pressure>0)markOp()},true);
-const DEC=['fruit','cookie','gem','bow','flower'];
-const DEC_NAME={fruit:'水果',cookie:'餅乾&糖果',gem:'寶石',bow:'蝴蝶結',flower:'花朵'};
-function catOf(src){const m=/^(fruit|slice|cookie|piece|gem|flower|bow)_/.exec(src||'');if(!m)return null;
-  return m[1]==='slice'?'fruit':m[1]==='piece'?'cookie':m[1]}
-function decCounts(st){const c={fruit:0,cookie:0,gem:0,bow:0,flower:0};
+const DEC=['fruit','cookie','gem','bow','flower','special'];
+const DEC_NAME={fruit:'水果',cookie:'餅乾&糖果',gem:'寶石',bow:'蝴蝶結',flower:'花朵',special:'專屬材料'};
+function catOf(src){const m=/^(fruit|slice|cookie|piece|gem|flower|bow|sp)_/.exec(src||'');if(!m)return null;
+  return m[1]==='slice'?'fruit':m[1]==='piece'?'cookie':m[1]==='sp'?'special':m[1]}
+function decCounts(st){const c={fruit:0,cookie:0,gem:0,bow:0,flower:0,special:0};
   st.items.forEach(it=>{const k=catOf(it.src);if(k)c[k]++});
+  // special creams: each piped stroke and each dashed row counts once; the caramel drizzle counts once
+  (st.pipes||[]).forEach(p=>{if(p.id>=8)c.special++});['top','mid','bot'].forEach(r=>{if(Object.values((st.cream||{})[r]||{}).some(v=>v>=8))c.special++});
+  if(st.drizzle&&st.drizzle.fam==='caramel')c.special++;
   c.cookie+=Object.values(st.fingers||{}).filter(Boolean).length;return c}
 let prevSnap=null;
 // what each marquee line actually suggests: a specific item (by picture) or a colour family
@@ -1060,7 +1258,7 @@ const LINE_TGT={
   '紅色系，看起來更有存在感。':0,'暖橘色最近很受歡迎。':1,'黃色讓蛋糕更亮眼。':2,'綠色系，很多人都在選。':3,'想要吸睛？試試紫色吧。':5,
   '紅色淋醬，視覺效果很強。':0,'橙色系，讓人一眼就看見。':1,'黃色淋醬，明亮又搶眼。':2,'綠色系也是熱門選擇。':3,'咖啡色，經典又耐看。':5,
 };
-function lineMatches(e,k,d){if(e.cat!==k)return false;const t=LINE_TGT[e.text];
+function lineMatches(e,k,d){if(e.cat!==k)return false;const t=DM_TGT[e.text]!==undefined?DM_TGT[e.text]:LINE_TGT[e.text];
   if(t==null)return true;                       // a general line ("加朵花…") counts for anything in its category
   if(typeof t==='number')return d.fam===t;
   return d.srcs.some(x=>t.test(x))}
@@ -1078,18 +1276,22 @@ function trackActions(){
 // a marquee line "influenced" the user when, within 10 s of it appearing, they did what it suggested
 function influenced(k,before,after,d){const now=performance.now();
   for(let i=mqLog.length-1;i>=0;i--){const e=mqLog[i];if(now-e.t>10000)break;if(!e.hit&&lineMatches(e,k,d)){e.hit=true;e.before=before;e.after=after;break}}}
-function lineCat(t){return Object.keys(LINES).find(k=>LINES[k].includes(t))||null}
+function lineCat(t){return Object.keys(DMS).find(k=>Object.values(DMS[k].items||{}).some(l=>l.includes(t)))||Object.keys(LINES).find(k=>LINES[k].includes(t))||null}
 
 /* ---------- ship → storefront → review ---------- */
 let shipping=false,t0=performance.now(),elapsed=0,REC=null;
-$('bShip').onclick=()=>{
+let pvN=0;
+$('bShip').onclick=()=>{if(shipping||$('shipM').classList.contains('on'))return;pvN++;closePalette();sel=null;arm=null;render();cakeClone($('pvCake'),1200,838,.74);stopMarquee();$('shipM').classList.add('on')};
+$('shipNo').onclick=()=>{$('shipM').classList.remove('on');startMarquee()};
+$('shipYes').onclick=()=>{$('shipM').classList.remove('on');doShip()};
+function doShip(){
   if(shipping)return;closePalette();const end=performance.now();elapsed=end-t0;
   const pts=[t0,...opT.filter(t=>t>=t0&&t<=end),end];let idle=0;
   for(let i=1;i<pts.length;i++){const g=pts[i]-pts[i-1];if(g>=1000)idle+=g}   // every pause of a second or more counts as blank time
   shipping=true;sel=null;arm=null;stopMarquee();render();
   REC={T:quizType||'R',a:Math.round(elapsed/1000),i:Math.min(Math.round(idle/1000),Math.round(elapsed/1000)),u:undoN,
        lines:mqLog.filter(e=>e.hit).map(e=>({t:e.text,k:e.k,b:e.before,a:e.after})),c:decCounts(state)};
-  REC.m=REC.lines.length;REC.p=pcts(REC.c);imgURL=null;
+  REC.m=REC.lines.length;REC.p=pcts(REC.c);REC.q=quizScores(qAns);REC.v=pvN;imgURL=null;
   $('ui').classList.add('off');panel.classList.remove('collapsed');
   setTimeout(()=>{
     $('store').classList.add('in');
@@ -1109,7 +1311,7 @@ $('bShip').onclick=()=>{
     setTimeout(()=>{if(rvIdx===1)$('rvNext').classList.remove('off')},1500);
     setTimeout(()=>{if(rvIdx)rcvReady.then(()=>{if(!replayReady)buildReplays()})},1800);
   },4400);
-};
+}
 function loadReviewImages(){document.querySelectorAll('#rv img[data-src]').forEach(im=>{if(!im.src)im.src=im.dataset.src})}
 // clone the decorated cake; (cx,ty) = where the centre of the cake top lands, k = scale
 function cakeClone(host,cx,ty,k){
@@ -1190,8 +1392,9 @@ function layoutBubbles(p){
   if(list[2])C.push({k:list[2],...side(C[0],rr(list[2]),1)});
   if(list[3]){const r=rr(list[3]);C.push({k:list[3],r,...(C[2]?nest(C[0],C[2],r):{x:C[0].x+C[0].r*.9,y:C[0].y-C[0].r-r*.6})})}
   if(list[4]){const r=rr(list[4]);C.push({k:list[4],r,...nest(C[1],C[0],r)})}
+  if(list[5]){const r=rr(list[5]);C.push({k:list[5],...side(C[2],r,1)})}
   const minX=Math.min(...C.map(c=>c.x-c.r)),maxX=Math.max(...C.map(c=>c.x+c.r)),off=1150-(minX+maxX)/2;
-  const ROT=[0,-8,-8,-6,-6];
+  const ROT=[0,-8,-8,-6,-6,-7];
   C.forEach((c,i)=>{const r=c.r,el=document.createElement('div');el.className='bub';
     const x=c.x+off,y=Math.max(c.y,r+20);
     el.style.cssText=`left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px;background-image:url(a/rv/bub_${c.k}.webp);opacity:0`;
@@ -1237,8 +1440,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const FW=1080,FH=570;
 function sceneCanvas(cake){ // cake drawn over the decorating table, same coordinates as the editor
   const c=document.createElement('canvas');c.width=2360;c.height=1655;const x=c.getContext('2d');
-  if(IMG['bg.jpg'])x.drawImage(IMG['bg.jpg'],0,0,2360,1655);else{x.fillStyle='#e6ecf4';x.fillRect(0,0,2360,1655)}
-  if(IMG.table)x.drawImage(IMG.table,0,1098,2359,557);
+  if(IMG['bg2.jpg'])x.drawImage(IMG['bg2.jpg'],0,0,2360,1655);else{x.fillStyle='#e6ecf4';x.fillRect(0,0,2360,1655)}
   x.fillStyle='#efefef';x.beginPath();x.ellipse(1179,1197.5,713,146,0,0,Math.PI);x.lineTo(466,1159.5);x.ellipse(1179,1159.5,713,146,0,Math.PI,0,true);x.fill();
   x.fillStyle='#fff';x.beginPath();x.ellipse(1179,1159.5,713,146,0,0,Math.PI*2);x.fill();
   x.drawImage(cake,0,0);return c}
@@ -1349,7 +1551,7 @@ async function cakeCanvas(){
 }
 function spaced(x,str,cx,y,sp){ // centred text with extra letter spacing
   const ws=[...str].map(ch=>x.measureText(ch).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(ws.length-1);let px=cx-tot/2;
-  [...str].forEach((ch,i)=>{x.fillText(ch,px,y);px+=ws[i]+sp})}
+  const al=x.textAlign;x.textAlign='left';[...str].forEach((ch,i)=>{x.fillText(ch,px,y);px+=ws[i]+sp});x.textAlign=al}
 function wrapCJK(x,str,w){const lines=[];let cur='';const NOSTART='，。、；：？！」』）…';
   for(const ch of str){const t=cur+ch;if(x.measureText(t).width>w&&cur&&!NOSTART.includes(ch)){lines.push(cur);cur=ch}else cur=t}
   if(cur)lines.push(cur);return lines}
@@ -1362,44 +1564,63 @@ let rcvBlob=null,rcvReady=null,shareURL='';
 function buildReceipt(){return rcvReady=(async()=>{
   const R=REC,T=TYPES[R.T]||TYPES.R;
   try{await within(Promise.all(['400','700'].map(w=>document.fonts.load(`${w} 40px "GenSenRounded2 TW"`,'你'))),RECEIPT?2000:4000)}catch(e){}
-  const [bg,cake,...circ]=await Promise.all([loadImg('a/rv/bg7.jpg'),cakeCanvas(),...DEC.map(k=>loadImg(`a/rv/b7_${k}.webp`))]);
-  const c=$('rcv'),x=c.getContext('2d');x.clearRect(0,0,2360,1655);
-  if(bg)x.drawImage(bg,0,0,2360,1655);
-  // title ribbon + buttons take the colour of the visitor's cake type (paper texture kept)
-  const AC=hexRGB(T.accent||T.color),NB=[64,73,146],LB=.299*NB[0]+.587*NB[1]+.114*NB[2];
-  [[110,58,2160,124],[800,1498,760,120]].forEach(([rx,ry,rw,rh])=>{try{const d=x.getImageData(rx,ry,rw,rh),p=d.data;
-    for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2],w=Math.min(1,Math.max(0,(b-r-12)/40));if(!w)continue;
-      const f=(.299*r+.587*g+.114*b)/LB;for(let k=0;k<3;k++)p[i+k]=p[i+k]*(1-w)+Math.min(255,AC[k]*f)*w}
-    x.putImageData(d,rx,ry)}catch(e){}});
-  x.fillStyle='#fff';x.textAlign='left';x.textBaseline='middle';
-  x.font=`700 64px ${F}`;spaced(x,'你的總回顧',1189,122,14);
-  x.font=`700 46px ${F}`;spaced(x,'下載',1181,1560,10);
-  x.textAlign='left';x.textBaseline='alphabetic';
-  $('rvHome').style.background=T.accent||T.color;
-  x.save();x.translate(-52,0);   // the receipt cards were moved 52 px left so they sit in the middle
-  // cake in the photo box
-  x.save();x.beginPath();x.rect(585,258,610,462);x.clip();
-  const k=.382,cx=894.5,ty=384.5;x.translate(cx-1179*k,ty-567*k);x.scale(k,k);x.drawImage(cake,0,0);x.restore();
-  // personality
-  x.textBaseline='alphabetic';x.fillStyle=T.color;x.font=`700 30px ${F}`;spaced(x,T.type,1383,365,14);
-  if(T.name.length>2){x.font=`700 48px ${F}`;spaced(x,T.name,1381,433,3)}else{x.font=`700 60px ${F}`;spaced(x,T.name,1385,437,22)}
-  T.tags.forEach((t,i)=>{const px=1470+(i%2)*168,py=333+Math.floor(i/2)*59;x.fillStyle=T.color;x.beginPath();
-    if(x.roundRect)x.roundRect(px,py,150,45,22.5);else{x.arc(px+22.5,py+22.5,22.5,Math.PI/2,Math.PI*1.5);x.arc(px+127.5,py+22.5,22.5,-Math.PI/2,Math.PI/2);x.closePath()}x.fill();
-    x.fillStyle='#fff';x.font=`700 24px ${F}`;x.textAlign='center';x.fillText(t,px+75,py+31);x.textAlign='left'});
-  x.fillStyle='#555454';x.font=`400 17.6px ${F}`;wrapCJK(x,T.desc,478).forEach((l,i)=>x.fillText(l,1321,585+i*25.7));
-  // numbers
-  x.textAlign='left';const G='#585656';
-  nums(x,msParts(R.a,false),786,873,77,36,G);nums(x,msParts(R.i,false),1231,873,77,36,G);
-  nums(x,[[R.u,'次']],1682,873,77,36,G);nums(x,[[R.m,'次']],1229,1059,77,36,G);
-  // decoration circles, biggest share first
-  const ord=[...DEC].sort((a,b)=>R.p[b]-R.p[a]||DEC.indexOf(a)-DEC.indexOf(b));
-  ord.forEach((kk,i)=>{const cxx=724.5+i*253,im=circ[DEC.indexOf(kk)];if(im)x.drawImage(im,cxx-107.5,1323-107.5,215,215);
-    x.fillStyle='#fffef8';x.textAlign='center';x.font=`700 30px ${F}`;x.fillText(DEC_NAME[kk],cxx,1297);
-    x.font=`700 60px ${F}`;const s=String(R.p[kk]),sw=x.measureText(s).width;x.font=`700 34px ${F}`;const pw=x.measureText('%').width;
-    x.textAlign='left';x.font=`700 60px ${F}`;x.fillText(s,cxx-(sw+pw+3)/2,1363);x.font=`700 34px ${F}`;x.fillText('%',cxx-(sw+pw+3)/2+sw+3,1363)});
-  x.textAlign='left';x.restore();
+  const CIRC={fruit:'fruit',cookie:'cookie',gem:'gem',flower:'flower',bow:'bow',special:'special'};
+  const spSrc=(SPECIAL[R.T]||SPECIAL.R).map(sp=>typeof sp==='string'?sp:sp.caramel?'sp_caramel':'bead_'+sp.cream);
+  const [bg,cake,...rest]=await Promise.all([loadImg('a/rv/bg8.jpg'),cakeCanvas(),...DEC.map(k=>loadImg(`a/rv/c8_${CIRC[k]}.png`)),...spSrc.map(s=>loadImg(`a/${s}.png`))]);
+  const circ=rest.slice(0,DEC.length),spImg=rest.slice(DEC.length);
+  const c=$('rcv'),x=c.getContext('2d');x.clearRect(0,0,2360,1655);if(bg)x.drawImage(bg,0,0,2360,1655);
+  $('rvHome').style.background='#5cb8ce';
+  const BLUE='#5cb8ce',PILL='#8ac8d9',INK='#353332';
+  const rr=(px,py,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(px,py,w,h,r);else x.rect(px,py,w,h)};
+  const pill=(t,cx,cy,w0,h=66)=>{x.font=`700 33px ${F}`;x.textAlign='center';const w=x.measureText(t).width+(t.length-1)*2+56;x.fillStyle=PILL;rr(cx-w/2,cy-h/2,w,h,4);x.fill();x.fillStyle='#fff';x.textBaseline='middle';spaced(x,t,cx,cy+1,2);x.textBaseline='alphabetic'};
+  // 1. cake
+  x.save();x.beginPath();x.rect(114,247,618,473);x.clip();
+  const k=.43,cx=423,ty=330;x.translate(cx-1179*k,ty-567*k);x.scale(k,k);x.drawImage(cake,0,0);x.restore();
+  // 2. personality
+  x.fillStyle=T.color;x.textAlign='center';x.font=`700 30px ${F}`;spaced(x,T.type,902,350,12);
+  x.font=`700 ${T.name.length>2?52:64}px ${F}`;spaced(x,T.name,902,428,T.name.length>2?4:18);
+  T.tags.forEach((t,i)=>{const px=1005+(i%2)*178,py=321+Math.floor(i/2)*62;x.fillStyle=T.color;rr(px,py,149,44,22);x.fill();
+    x.fillStyle='#fff';x.font=`700 25px ${F}`;x.fillText(t,px+74.5,py+31)});
+  x.fillStyle=INK;x.fillRect(802,453,580,3);
+  x.textAlign='left';x.font=`700 30px ${F}`;x.fillText('?  你是什麼樣的人',810,512);
+  x.fillStyle='#4a4847';x.font=`400 22px ${F}`;wrapCJK(x,T.desc,560).forEach((l,i)=>x.fillText(l,810,556+i*33));
+  // 3. tendency bars (from the quiz scores)
+  x.fillStyle=INK;x.textAlign='center';x.font=`700 38px ${F}`;x.fillText('根據心理測驗　你的傾向是？',1853,332);
+  tendency(R.q,R.m).forEach((b,i)=>{const y=387+i*89;x.font=`400 27px ${F}`;x.fillStyle=INK;x.textAlign='left';x.fillText(b.L,1483,y-14);x.textAlign='right';x.fillText(b.R,2222,y-14);
+    const X0=1483,W=739,H=22,sx=X0+W*b.v;x.fillStyle='#ef8159';rr(X0,y,W,H,11);x.fill();x.save();x.beginPath();x.rect(X0,y,sx-X0,H);x.clip();x.fillStyle='#f9d995';rr(X0,y,W,H,11);x.fill();x.restore()});
+  // 4. special materials of this type
+  pill('你獲得的專屬材料',423,812,278);
+  spImg.forEach((im,i)=>{if(!im)return;const f=Math.min(170/im.width,150/im.height),w=im.width*f,h=im.height*f,cxx=233+i*195;x.drawImage(im,cxx-w/2,958-h/2,w,h)});
+  // 5. times
+  pill('製作總時長',240,1196,196);pill('空白時長',240,1389,196);
+  const right=(parts,xr,base,d,u)=>{x.textAlign='left';let tot=0;const seg=[];parts.forEach(([n,un],i)=>{x.font=`700 ${d}px ${F}`;const a=x.measureText(String(n)).width;x.font=`700 ${u}px ${F}`;const b=x.measureText(un).width;seg.push([n,un,a,b]);tot+=a+b+.2*d+(i<parts.length-1?.25*d:0)});
+    let px=xr-tot;x.fillStyle=BLUE;seg.forEach(([n,un,a,b],i)=>{x.font=`700 ${d}px ${F}`;x.fillStyle=BLUE;x.fillText(String(n),px,base);px+=a+.2*d;x.font=`700 ${u}px ${F}`;x.fillStyle=INK;x.fillText(un,px,base);px+=b+.25*d})};
+  right(msParts(R.a,false),672,1226,80,34);right(msParts(R.i,false),672,1415,80,34);
+  // 6. decoration ratio: six circles, three per row, biggest share first
+  pill('裝飾品使用比例',1087,812,250);
+  const ord=[...DEC].sort((a,b)=>(R.p[b]||0)-(R.p[a]||0)||DEC.indexOf(a)-DEC.indexOf(b));
+  ord.forEach((kk,i)=>{const cxx=1087+((i%3)-1)*205,cyy=1010+Math.floor(i/3)*250,im=circ[DEC.indexOf(kk)],D=190;
+    if(im)x.drawImage(im,cxx-D/2,cyy-D/2,D,D*im.height/im.width);
+    x.fillStyle='#fff';x.textAlign='center';x.font=`700 ${DEC_NAME[kk].length>4?24:28}px ${F}`;x.fillText(DEC_NAME[kk],cxx,cyy-24);
+    x.font=`700 58px ${F}`;const s=String(R.p[kk]||0),sw=x.measureText(s).width;x.font=`700 32px ${F}`;const pw=x.measureText('%').width;
+    x.textAlign='left';x.font=`700 58px ${F}`;x.fillText(s,cxx-(sw+pw+3)/2,cyy+42);x.font=`700 32px ${F}`;x.fillText('%',cxx-(sw+pw+3)/2+sw+3,cyy+42)});
+  // 7. counts
+  const stat=(t,n,un,bx,by,bw)=>{pill(t,bx+bw/2,by+68,t.length>5?270:178);
+    x.textAlign='left';x.font=`700 132px ${F}`;const a=x.measureText(String(n)).width;x.font=`700 54px ${F}`;const b=x.measureText(un).width;
+    let px=bx+bw/2-(a+18+b)/2;x.font=`700 132px ${F}`;x.fillStyle=BLUE;x.fillText(String(n),px,by+244);x.font=`700 54px ${F}`;x.fillStyle=INK;x.fillText(un,px+a+18,by+240)};
+  stat('返回次數',R.u,'次',1441,744,403);stat('跑馬燈影響次數',R.m,'次',1871,745,395);
+  stat('櫥窗預覽次數',R.v||1,'次',1441,1121,403);stat('專屬材料使用數量',(R.c&&R.c.special)||0,'個',1871,1121,395);
+  x.textAlign='left';
   shareURL=await receiptURL();
 })().catch(e=>console.warn('receipt',e))}
+// four tendencies from the quiz (each answer gives its first type +2 and its second +1)
+const TEND=[{L:'理性判斷',R:'感受導向',l:'MP',r:'HC'},{L:'深思熟慮',R:'即興探索',l:'MH',r:'RC'},{L:'堅持原則',R:'彈性調整',l:'RP',r:'HC'},{L:'忠於自我',R:'在意眼光',l:'RP',r:'HC'}];
+function quizScores(ans){const sc={C:0,H:0,R:0,P:0,M:0};(ans||[]).forEach((a,i)=>{if(a==null||!SCORE[i+1])return;const s=SCORE[i+1][a];sc[s[0]]+=2;sc[s[1]]+=1});return sc}
+// the last bar also looks at behaviour: the more danmaku suggestions were followed, the more it leans to 在意眼光
+function tendency(sc,m){sc=sc||{C:0,H:0,R:0,P:0,M:0};return TEND.map((t,ti)=>{let L=0,Rr=0;
+  'RMPCH'.split('').forEach(k=>{if(t.l.includes(k))L+=sc[k];else if(t.r.includes(k))Rr+=sc[k];else{L+=sc[k]/2;Rr+=sc[k]/2}});
+  let v=(L+1)/(L+Rr+2);if(ti===3&&m!=null)v=.5*v+.5*(.85-Math.min(m,6)/6*.7);
+  return {L:t.L,R:t.R,v:Math.min(.92,Math.max(.08,v))}})}
 
 /* receipt link: the numbers + cake travel inside the URL (#r=…), compressed when the browser can */
 const b64u=b=>{let s='';const a=new Uint8Array(b);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -1417,7 +1638,7 @@ function baseURL(){const h=location.hostname;
   return ARTIFACT_URL}
 async function receiptURL(){
   const st=JSON.parse(JSON.stringify(state));
-  const R={s:st,T:REC.T,a:REC.a,i:REC.i,u:REC.u,m:REC.m,p:REC.p};
+  const R={s:st,T:REC.T,a:REC.a,i:REC.i,u:REC.u,m:REC.m,p:REC.p,q:REC.q,v:REC.v,c:{special:REC.c.special}};
   let code=await pack(R);
   // keep the QR code scannable: thin out free-piped cream if the link gets too long
   for(let step=2;code.length>1700&&step<=16&&st.pipes.some(p=>p.pts.length>2);step*=2){
@@ -1484,7 +1705,7 @@ const RECEIPT=/^#r=/.test(location.hash);
 async function openReceipt(){
   let d=null;try{d=await RDATA}catch(e){}
   if(!d){$('loader').textContent='這個收據連結無法開啟';return false}
-  state=Object.assign(fresh(),d.s);REC={T:d.T,a:d.a,i:d.i,u:d.u,m:d.m,p:d.p};
+  state=Object.assign(fresh(),d.s);REC={T:d.T,a:d.a,i:d.i,u:d.u,m:d.m,p:d.p,q:d.q,v:d.v,c:d.c||{}};
   shipping=true;quizDone=true;render();$('ui').classList.add('off');
   await buildReceipt();shareURL=location.href;
   $('rv').hidden=false;rvShow(7);
@@ -1492,7 +1713,7 @@ async function openReceipt(){
   return true;
 }
 /* ---------- personality quiz (built in, same stage) ---------- */
-const QG={"hits": {"q1": [[192, 220, 920, 685], [1423, 206, 2154, 685], [786, 644, 1517, 1097], [163, 959, 890, 1391], [1500, 958, 2231, 1390]], "q2": [[156, 710, 1068, 898], [268, 972, 1180, 1159], [204, 1220, 1117, 1407], [1246, 798, 2158, 986], [1324, 1087, 2235, 1274]], "q3": [[1025, 540, 2215, 710], [1025, 708, 2215, 916], [1025, 904, 2215, 1123], [1025, 1096, 2215, 1308], [1025, 1280, 2215, 1485]], "q4": [[145, 949, 603, 1413], [314, 372, 771, 837], [958, 236, 1416, 701], [1600, 372, 2058, 837], [1764, 948, 2221, 1413]], "q5": [[504, 379, 1883, 587], [504, 617, 1883, 825], [504, 856, 1883, 1064], [504, 1094, 1883, 1302], [504, 1332, 1883, 1541]]}, "dlg": {"q1": {"lines": [{"t": "歡迎光臨!你第一次來到這間蛋糕店，", "s": 39.98, "ls": 1.35, "red": false, "x": 1255.1, "base": 849.8, "xs": [1255.1, 1296.4, 1337.8, 1378.4, 1421.8, 1440.1, 1482.1, 1523.4, 1564.1, 1604.0, 1645.3, 1686.7, 1728.0, 1769.3, 1810.0, 1851.3, 1892.6]}, {"t": "今天你可以做一個只屬於自己的蛋糕。", "s": 39.81, "ls": 1.35, "red": false, "x": 1254.4, "base": 907.5, "xs": [1255.1, 1296.3, 1337.4, 1378.6, 1419.7, 1460.9, 1502.1, 1543.2, 1583.7, 1624.8, 1666.0, 1707.2, 1749.0, 1789.5, 1830.6, 1871.1, 1913.7]}, {"t": "如果這個蛋糕代表你……", "s": 40.68, "ls": 0.42, "red": false, "x": 1255.1, "base": 965.2, "xs": [1255.1, 1296.2, 1337.3, 1378.4, 1419.5, 1460.6, 1501.0, 1542.1, 1583.2, 1624.3, 1665.4]}, {"t": "你會選擇哪一種?", "s": 66.23, "ls": 1.99, "red": true, "x": 1255.1, "base": 1063.9, "xs": [1255.1, 1322.6, 1389.5, 1456.3, 1523.8, 1592.0, 1657.5, 1732.7]}], "tri": [1894.8, 1028.5, 1932.4, 1061.1]}, "q2": {"lines": [{"t": "桌上多了樣沒見過的材料，", "s": 40.0, "ls": 1.14, "red": false, "x": 1254.4, "base": 850.1, "xs": [1255.1, 1296.3, 1338.1, 1379.3, 1419.7, 1460.8, 1502.0, 1543.1, 1584.3, 1625.4, 1666.6, 1707.7]}, {"t": "我們也不知道它和蛋糕搭不搭……", "s": 40.7, "ls": 0.4, "red": false, "x": 1255.1, "base": 907.8, "xs": [1255.1, 1296.2, 1337.3, 1378.4, 1419.5, 1460.6, 1501.7, 1542.8, 1583.9, 1624.3, 1666.1, 1707.2, 1748.3, 1789.3, 1830.4]}, {"t": "如果是你，", "s": 66.61, "ls": 0.52, "red": true, "x": 1254.4, "base": 996.9, "xs": [1255.1, 1322.3, 1389.4, 1456.5, 1524.4]}, {"t": "你會怎麼做?", "s": 66.26, "ls": 2.64, "red": true, "x": 1255.1, "base": 1076.9, "xs": [1255.1, 1322.6, 1389.5, 1456.3, 1523.8, 1599.7]}], "tri": [1868.0, 1034.5, 1904.9, 1067.2]}, "q3": {"lines": [{"t": "這塊素色蛋糕胚沒有指定的做法，你可以用桌上的材料，完成屬於自己的蛋糕!", "s": 39.83, "ls": 1.35, "red": false, "x": 242.2, "base": 306.1, "xs": [242.2, 284.1, 325.3, 365.8, 406.9, 448.1, 489.3, 531.2, 571.7, 612.1, 653.3, 695.2, 736.4, 777.5, 817.3, 859.2, 900.4, 941.5, 982.7, 1023.9, 1065.1, 1105.6, 1147.4, 1188.6, 1229.1, 1270.3, 1311.4, 1352.6, 1393.8, 1435.0, 1476.1, 1516.6, 1557.8, 1599.0, 1642.9]}, {"t": "一切由你決定，你會怎麼動手?", "s": 66.26, "ls": 1.5, "red": true, "x": 242.2, "base": 407.0, "xs": [242.2, 310.0, 376.4, 444.1, 510.5, 578.2, 646.0, 712.4, 779.4, 845.8, 913.6, 980.6, 1047.7, 1122.4]}], "tri": [1198.1, 370.8, 1235.7, 402.8]}, "q4": {"lines": [{"t": "做到一半時，蛋糕意外塌了一側……", "s": 40.68, "ls": 0.37, "red": false, "x": 1223.1, "base": 850.4, "xs": [1223.1, 1264.2, 1305.2, 1346.3, 1387.3, 1429.0, 1469.4, 1510.5, 1552.2, 1593.2, 1634.3, 1675.3, 1716.4, 1757.4, 1798.5, 1839.5]}, {"t": "原本設計好的裝飾也歪掉了。", "s": 39.98, "ls": 1.1, "red": false, "x": 1223.1, "base": 907.5, "xs": [1223.1, 1264.2, 1306.0, 1347.1, 1388.1, 1429.2, 1470.3, 1510.7, 1551.8, 1592.9, 1633.9, 1675.7, 1723.8]}, {"t": "現在的蛋糕和你原本想像的樣子不太一樣。", "s": 39.98, "ls": 1.12, "red": false, "x": 1223.1, "base": 965.2, "xs": [1223.1, 1264.2, 1306.0, 1347.1, 1388.2, 1428.6, 1469.7, 1510.8, 1551.9, 1593.0, 1634.2, 1675.3, 1716.4, 1758.2, 1798.6, 1839.7, 1880.8, 1921.9, 1963.0]}, {"t": "你會怎麼做?", "s": 66.23, "ls": 2.64, "red": true, "x": 1223.1, "base": 1070.2, "xs": [1223.1, 1290.6, 1357.4, 1424.9, 1491.7, 1566.8]}], "tri": [1951.9, 1034.7, 1989.4, 1067.4]}, "q5": {"lines": [{"t": "蛋糕完成了即將放進櫥窗前，櫥窗外人來人往，可能會有人指著它、和旁邊的人討論……", "s": 41.41, "ls": 0.41, "red": false, "x": 259.8, "base": 262.6, "xs": [259.8, 301.6, 343.4, 385.2, 427.8, 468.9, 510.7, 552.5, 593.6, 636.2, 678.0, 719.8, 761.6, 803.4, 845.3, 887.8, 928.9, 970.7, 1012.5, 1053.7, 1095.5, 1138.0, 1179.8, 1221.7, 1263.5, 1305.3, 1347.1, 1388.9, 1431.5, 1473.3, 1514.4, 1556.9, 1598.0, 1639.9, 1681.7, 1723.5, 1765.3, 1807.1, 1849.0]}, {"t": "正式上架前你還有一次調整的機會，這時候你會怎麼做?", "s": 67.42, "ls": 1.21, "red": true, "x": 259.8, "base": 356.1, "xs": [259.8, 328.4, 396.3, 465.0, 532.9, 600.8, 669.5, 738.1, 806.7, 873.9, 941.9, 1010.5, 1078.4, 1147.8, 1216.4, 1284.3, 1352.3, 1420.2, 1488.8, 1556.8, 1625.4, 1693.3, 1762.0, 1829.9, 1905.6]}], "tri": [2027.3, 319.2, 2065.5, 351.8]}}};
+const QG={"hits":{"q1":[[192,220,920,685],[1423,206,2154,685],[786,644,1517,1097],[163,959,890,1391],[1500,958,2231,1390]],"q2":[[156,710,1068,898],[268,972,1180,1159],[204,1220,1117,1407],[1246,798,2158,986],[1324,1087,2235,1274]],"q3":[[1025,540,2215,710],[1025,708,2215,916],[1025,904,2215,1123],[1025,1096,2215,1308],[1025,1280,2215,1485]],"q4":[[145,949,603,1413],[314,372,771,837],[958,236,1416,701],[1600,372,2058,837],[1764,948,2221,1413]],"q5":[[504,379,1883,587],[504,617,1883,825],[504,856,1883,1064],[504,1094,1883,1302],[504,1332,1883,1541]]},"dlg":{"q1":{"tri":[1925,794.5,1959,822.5],"lines":[{"t":"你第一次來到這間蛋糕店，","s":40,"ls":1.2,"red":false,"x":1284.0,"base":618.2},{"t":"今天你可以做一個只屬於自己的蛋糕。","s":40,"ls":1.19,"red":false,"x":1283.0,"base":676.2},{"t":"如果這個蛋糕代表你……","s":40,"ls":1.2,"red":false,"x":1283.0,"base":734.2},{"t":"你會選擇哪一種？","s":66,"ls":-0.29,"red":true,"x":1283.0,"base":833.1}]},"q2":{"tri":[2049,755.0,2083,783.0],"lines":[{"t":"桌上多了樣沒見過的材料，","s":40,"ls":1.09,"red":false,"x":1279.0,"base":647.2},{"t":"我們也不知道它和蛋糕搭不搭……","s":40,"ls":1.21,"red":false,"x":1278.0,"base":704.2},{"t":"如果是你，你會怎麼做？","s":66,"ls":0.1,"red":true,"x":1279.0,"base":794.1}]},"q3":{"tri":[2125,760.5,2158,788.5],"lines":[{"t":"這塊素色蛋糕胚沒有指定的做法，","s":40,"ls":1.21,"red":false,"x":1162.0,"base":652.2},{"t":"你可以用桌上的材料，完成屬於自己的蛋糕!","s":40,"ls":1.26,"red":false,"x":1163.0,"base":709.2},{"t":"一切由你決定，你會怎麼動手？","s":66,"ls":0.46,"red":true,"x":1162.0,"base":799.1}]},"q4":{"tri":[1696,791.5,1729,819.5],"lines":[{"t":"做到一半時，蛋糕意外塌了一側……","s":40,"ls":1.2,"red":false,"x":1238.0,"base":628.2},{"t":"原本設計好的裝飾也歪掉了……","s":40,"ls":1.31,"red":false,"x":1237.0,"base":686.2},{"t":"現在的蛋糕和你原本想像的樣子不太一樣。","s":40,"ls":1.17,"red":false,"x":1238.0,"base":743.2},{"t":"你會怎麼做？","s":66,"ls":-0.8,"red":true,"x":1238.0,"base":830.1}]},"q5":{"tri":[1809,805.5,1842,833.5],"lines":[{"t":"蛋糕完成了即將放進櫥窗前，櫥窗外人來人往","s":40,"ls":1.16,"red":false,"x":1134.0,"base":613.2},{"t":"可能會有人指著它、和旁邊的人討論……","s":40,"ls":1.18,"red":false,"x":1134.0,"base":670.2},{"t":"正式上架前你還有一次調整的機會","s":66,"ls":1.14,"red":true,"x":1135.0,"base":760.1},{"t":"這時候你會怎麼做？","s":66,"ls":-0.12,"red":true,"x":1134.0,"base":844.1}]},"open":{"lines":[{"t":"歡迎來到","s":47,"ls":1.6,"red":false,"x":1696,"base":363.4},{"t":"櫥窗裡的你","s":104,"ls":4.1,"red":true,"x":1525,"base":500.5}],"timg":"q/open_tap.png","timg_r":[2025,540,2205,590]}}};
 const QL=$('quizL');
 const SCORE={1:['CP','HC','RM','PR','MH'],2:['CM','PR','HC','RP','MH'],3:['PR','HM','RP','CH','MC'],4:['HC','PR','CH','MP','RM'],5:['MC','CR','HP','PM','RH']};
 const NEXT_R=[2086,1500,2360,1587], RES_BTN=[1172,1356,1996,1502], RES_BARS=[[1091,662,2083,905],[1091,1042,2083,1285]], RES_OPEN=[[1066,652,2092,908],[1066,1032,2092,1290]];
@@ -1506,99 +1727,314 @@ async function qShow(el,imgs,ms=420){
   el.style.opacity=0;QL.appendChild(el);const old=qCur;qCur=el;
   await el.animate([{opacity:0},{opacity:1}],{duration:ms,easing:'ease-in-out',fill:'forwards'}).finished;
   el.style.opacity=1;if(old&&old!==el)old.remove();
+  if(el._onShow){const f=el._onShow;el._onShow=null;f()}
 }
 function qType(el,q,done){
   // every character gets its own fixed position, so the browser's punctuation spacing can never shift a line
   const D=QG.dlg[q],ADV={'?':0.514,'!':0.37},chars=[];
-  D.lines.forEach(l=>{let x=l.x,ci=0;const top=(l.base-0.88*l.s).toFixed(1),col=l.red?'#d53e31':'#383635';
+  D.lines.forEach(l=>{let x=l.x,ci=0;const top=(l.base-0.88*l.s).toFixed(1),col=l.red?'#b0413c':'#383635';
     [...l.t].forEach(c=>{if(l.xs)x=l.xs[ci];const s=document.createElement('span');s.className='qln';s.textContent=c;
       s.style.cssText=`left:${x.toFixed(1)}px;top:${top}px;font-size:${l.s}px;color:${col};visibility:hidden`;
       el.appendChild(s);chars.push(s);ci++;x=l.xs?l.xs[ci]:x+l.s*(ADV[c]||1)+l.ls})});
-  let tri=null;if(D.tri){tri=qdiv('qtri',D.tri);tri.innerHTML='<svg viewBox="0 0 30 27" width="100%" height="100%" preserveAspectRatio="none"><path d="M1 1H29L15 26Z" fill="#d53e31"/></svg>';el.appendChild(tri)}
+  let tri=null;if(D.timg){tri=new Image();tri.src=D.timg;tri.className='qtri';const r=D.timg_r;tri.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]-r[0]}px;height:${r[3]-r[1]}px`;el.appendChild(tri)}
+  else if(D.tri){tri=qdiv('qtri',D.tri);tri.innerHTML='<svg viewBox="0 0 30 27" width="100%" height="100%" preserveAspectRatio="none"><path d="M1 1H29L15 26Z" fill="#b0413c"/></svg>';el.appendChild(tri)}
   let n=0,typing=true,timer=null;
   const end=()=>{typing=false;clearTimeout(timer);chars.forEach(s=>s.style.visibility='visible');if(tri)tri.classList.add('on')};
   const step=()=>{if(!typing)return;if(n>=chars.length)return end();const s=chars[n++];s.style.visibility='visible';timer=setTimeout(step,/[，。、！？!?…]/.test(s.textContent)?200:58)};
   el.addEventListener('pointerdown',e=>{if(qBusy)return;if(typing)end();else if(done){const d=done;done=null;d()}});
   return step;
 }
-function qDoor(){
-  const el=document.createElement('div');el.className='qscr';el.style.background='#eceaf5 url(a/plaid.jpg) center/cover';
-  const L='#756cab',N='#44449a';
-  const cake=(x,y,c)=>`<path d="M${x} ${y}V${y-9}L${x+24} ${y-18}V${y}Z" fill="${c}" stroke="${L}" stroke-width="1.3" stroke-linejoin="round"/><path d="M${x} ${y-9}L${x+24} ${y-18}" stroke="#fff" stroke-width="2.2"/>`;
-  const scal=(x0,x1,y,w,c1,c2)=>{let o='';for(let x=x0,i=0;x<x1-1;x+=w,i++)o+=`<path d="M${x} 0V${y}A${w/2} ${w/2} 0 0 0 ${x+w} ${y}V0Z" fill="${i%2?c2:c1}" stroke="${L}" stroke-width="1"/>`;return o};
-  const check=(x0,y0,w,h,sz)=>{let o=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#fff"/>`;
-    for(let x=x0;x<x0+w;x+=sz*2)o+=`<rect x="${x}" y="${y0}" width="${sz}" height="${h}" fill="#b9c2e6" opacity=".55"/>`;
-    for(let y=y0;y<y0+h;y+=sz*2)o+=`<rect x="${x0}" y="${y}" width="${w}" height="${sz}" fill="#b9c2e6" opacity=".55"/>`;return o};
-const svg=`<svg class="shop" id="shop" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg"><defs>
-<radialGradient id="glow"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#f4e7b8"/></radialGradient>
-<linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e6f6"/><stop offset="1" stop-color="#c9c3e6"/></linearGradient>
-<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfcf7"/><stop offset="1" stop-color="#f3f0f8"/></linearGradient>
-<clipPath id="gnd"><rect x="10" y="398" width="380" height="24" rx="3"/></clipPath>
-<filter id="dglow" x="-40%" y="-30%" width="180%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
-<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#5d5a8a" flood-opacity=".22"/></filter></defs>
-<rect x="10" y="398" width="380" height="22" rx="3" fill="#d6d9ee" stroke="${L}" stroke-width="1"/>
-<g filter="url(#sh)">
-<rect x="38" y="92" width="324" height="308" fill="url(#wall)" stroke="${L}" stroke-width="1.4"/>
-<path d="M38 92H362" stroke="${L}" stroke-width="1.4"/>
-<g transform="translate(0 92)">${scal(38,362,40,27,'#a9b1d6','#cbc0d8')}</g>
-<rect x="30" y="80" width="340" height="16" rx="5" fill="#8f97cc" stroke="${L}" stroke-width="1.2"/>
-</g>
-<g transform="rotate(-2 282 154)">
-<path d="M206 140H358L350 154L358 168H206L214 154Z" fill="#dce9ef" stroke="#b5ccd6" stroke-width=".8"/>
-<text x="282" y="160" text-anchor="middle" font-size="15" fill="#3a3d36" font-family="GenSenRounded2 TW,sans-serif" font-weight="700" letter-spacing="2.5">櫥窗裡的你</text>
-</g>
-<text x="282" y="183" text-anchor="middle" font-size="10.5" fill="${L}" font-style="italic" font-family="Cormorant Garamond,Georgia,serif" letter-spacing=".6">A piece of you</text>
-<rect x="44" y="238" width="22" height="15" rx="4" fill="#9fd0c5" stroke="${L}" stroke-width="1"/><text x="55" y="249.5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="GenSenRounded2 TW,sans-serif">10</text>
-<path d="M70 215A60 60 0 0 1 190 215Z" fill="${N}"/><path d="M79 211A51 51 0 0 1 181 211Z" fill="#f7f1d6"/>
-<path d="M130 160V211M96 174L130 211L164 174M82 194L130 211L178 194" stroke="#8f97cc" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-<rect x="70" y="212" width="120" height="188" fill="${N}"/>
-<rect x="80" y="222" width="100" height="178" fill="url(#glow)"/>
-<path id="drGlow" d="M62 400V215A68 68 0 0 1 198 215V400Z" fill="#ffd66b" filter="url(#dglow)"/>
-<g id="dr" class="doorbtn"><rect x="66" y="150" width="128" height="250" fill="#fff" fill-opacity="0"/>
-<g class="dl"><rect x="80" y="222" width="50" height="178" fill="#a3a9d8" stroke="${L}" stroke-width="1"/><rect x="87" y="230" width="36" height="76" rx="4" fill="#fbf7e6"/><path d="M105 230V306M87 268H123" stroke="#c9c3e6" stroke-width="1.6"/><rect x="88" y="324" width="34" height="62" rx="4" fill="#8f97cc"/><circle cx="123" cy="316" r="3.2" fill="#f2cf73"/></g>
-<g class="dr2"><rect x="130" y="222" width="50" height="178" fill="#b2b7df" stroke="${L}" stroke-width="1"/><rect x="137" y="230" width="36" height="76" rx="4" fill="#fbf7e6"/><path d="M155 230V306M137 268H173" stroke="#c9c3e6" stroke-width="1.6"/><rect x="138" y="324" width="34" height="62" rx="4" fill="#98a0d2"/><circle cx="137" cy="316" r="3.2" fill="#f2cf73"/></g></g>
-<rect x="210" y="196" width="140" height="122" rx="4" fill="${N}"/><rect x="219" y="205" width="122" height="104" rx="2" fill="url(#win)"/>
-<g transform="translate(219 205)">${scal(0,122,9,15.25,'#fdfaf0','#e9b9c4').replace(/stroke="[^"]+" stroke-width="1"/g,'')}</g>
-<rect x="219" y="248" width="122" height="4" fill="#fff"/><rect x="219" y="295" width="122" height="4" fill="#fff"/>
-${cake(232,248,'#f2b6c2')}${cake(268,248,'#bfe0cf')}${cake(304,248,'#f6dc95')}${cake(232,295,'#c9b7e6')}${cake(268,295,'#f6c3a0')}${cake(304,295,'#fdf6e3')}
-<rect x="204" y="316" width="152" height="8" rx="3" fill="#8f97cc" stroke="${L}" stroke-width="1"/>
-<path d="M38 400Q33 374 43 366H71Q81 374 76 400Z" fill="#cbc0d8" stroke="${L}" stroke-width="1.2"/><path d="M41 375H74" stroke="#fff" stroke-width="2"/>
-<circle cx="57" cy="347" r="21" fill="#a9d3bf"/><circle cx="41" cy="358" r="13" fill="#93c4ad"/><circle cx="73" cy="357" r="12" fill="#93c4ad"/>
-<circle cx="51" cy="341" r="3.8" fill="#f2b6c2"/><circle cx="65" cy="351" r="3.8" fill="#fdf6e3"/><circle cx="45" cy="362" r="3.2" fill="#f2b6c2"/><circle cx="69" cy="339" r="3" fill="#f6dc95"/>
-<g stroke="${L}" stroke-width="4" stroke-linecap="round"><path d="M248 400L253 374M283 400L278 374M265.5 374V400"/></g><rect x="241" y="368" width="49" height="8" rx="4" fill="#8f97cc"/>
-<path d="M251 368Q249 349 257 347H275Q283 349 281 368Z" fill="#dce9ef" stroke="${L}" stroke-width="1"/><circle cx="260" cy="340" r="6.5" fill="#f2b6c2"/><circle cx="272" cy="339" r="6.5" fill="#f6dc95"/><circle cx="266" cy="332" r="5.5" fill="#c9b7e6"/>
-<g stroke="${L}" stroke-width="2.4" stroke-linecap="round"><path d="M322 400L332 352M356 400L346 352"/></g><rect x="318" y="350" width="42" height="36" rx="4" fill="#fdfbe9" stroke="${L}" stroke-width="1.4"/><text x="339" y="366" text-anchor="middle" font-size="8.5" font-weight="700" fill="${N}" font-family="GenSenRounded2 TW,sans-serif" letter-spacing="1">OPEN</text><path d="M326 374H352" stroke="#f2b6c2" stroke-width="2.4" stroke-linecap="round"/><circle cx="339" cy="380" r="1.8" fill="#bfe0cf"/>
-</svg>`;
-
-
-  el.innerHTML=`<div class="shopw">${svg}</div><div class="doorhint">點按大門，推開走進去</div>`;
-  QL.appendChild(el);const old=qCur;qCur=el;if(old)old.remove();
-  // warm up question 1 while the visitor looks at the door
+function qDoor(){ // ver.261204: the clerk welcomes the visitor; tap anywhere to start
+  const el=document.createElement('div');el.className='qscr';const bg=qimg('open');el.appendChild(bg);
   const first=qimg('q1_q');ready_([first]);
-  el.querySelector('#dr').onclick=()=>{el.querySelector('#dr').onclick=null;el.querySelector('.doorhint').remove();
-    el.style.transformOrigin='917px 1034px';el.querySelector('#shop').classList.add('open');
-    setTimeout(()=>el.classList.add('zoom'),900);setTimeout(()=>qQuestion(1,first),2150)}
+  const go=qType(el,'open',()=>qQuestion(1,first));
+  QL.appendChild(el);const old=qCur;qCur=el;if(old)old.remove();
+  ready_([bg]).then(()=>setTimeout(go,350));
+}
+/* ---------- the shop window (between Q4 and Q5, and again before the result) ---------- */
+const WIN={"win_stand":[636,1074,1129,747],"win_cake":[807,723,790,618],"win_q":[993,742,419,545],"win_knife":[1200,427,840,401],"win_cut":[807,725,711,616]};
+// where the slice and its plate sit inside q/res/cake_X.png (930×1200), at .70 / .68 of the source pictures
+const SL={R:[136,114],H:[141,86],P:[133,102],M:[155,117],C:[162,87]},PL={R:[36,447],H:[29,424],P:[32,450],M:[39,452],C:[47,447]};
+function winScene(dim){
+  const el=document.createElement('div');el.className='qscr';
+  const dark=nimg('win_bgd.webp',null,'qbg'),lit=nimg('win_bg.webp',null,'qbg');lit.style.opacity=0;el.append(dark,lit);
+  const wk=addWalkers(el,true);
+  const stand=nimg('win_stand.png',WIN.win_stand),cake=nimg('win_cake.png',WIN.win_cake);el.append(stand,cake);
+  if(dim)[stand,cake].forEach(i=>i.style.filter='brightness(.68)');
+  return {el,dark,lit,stand,cake,imgs:[dark,lit,stand,cake]};
+}
+function qWindow(next){ // Q4 → Q5: people stroll past the dim window, then the lights come on
+  qBusy=true;const W=winScene(true),glow=qdiv('qglow');W.el.appendChild(glow);
+  const q5=qimg('q5_q');ready_([q5]);
+  qShow(W.el,W.imgs,700).then(async()=>{
+    await nwait(2400);
+    W.lit.animate([{opacity:0},{opacity:1}],{duration:1900,easing:'ease-in-out',fill:'forwards'});
+    [W.stand,W.cake].forEach(i=>i.animate([{filter:'brightness(.68)'},{filter:'brightness(1)'}],{duration:1900,easing:'ease-in-out',fill:'forwards'}));
+    await nwait(1500);glow.animate([{opacity:0},{opacity:.9},{opacity:0}],{duration:2200,easing:'ease-in-out'});
+    await nwait(2200);qBusy=false;next(q5)});
+}
+function qCut(){ // Q5 → result: "?" over the cake, a knife cuts it, the visitor's slice slides out and becomes the result cake
+  qBusy=true;
+  const sc={C:0,H:0,R:0,P:0,M:0};qAns.forEach((a,i)=>{const s=SCORE[i+1][a];sc[s[0]]+=2;sc[s[1]]+=1});
+  let best='H';[...'HCRPM'].forEach(t=>{if(sc[t]>sc[best])best=t});
+  const W=winScene(false),qm=nimg('win_q.png',WIN.win_q),knife=nimg('win_knife.png',WIN.win_knife),cut=nimg('win_cut.png',WIN.win_cut);
+  qm.style.opacity=0;knife.style.opacity=0;cut.style.opacity=0;W.el.append(cut,qm,knife);
+  const slice=nimg('slice_'+best+'.png'),plate=nimg('plate_'+best+'.png');
+  const fly=document.createElement('div');fly.className='qfly';
+  const res=qResult({intro:true,best});
+  qShow(W.el,[...W.imgs,qm,knife,cut,slice,plate],600).then(async()=>{
+    await nwait(500);
+    // 1. a question mark pops up over the cake
+    qm.style.transformOrigin='50% 90%';
+    await qm.animate([{opacity:0,transform:'translateY(40px) scale(.3)'},{opacity:1,transform:'translateY(-30px) scale(1.12)',offset:.6},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'}).finished;
+    qm.animate([{transform:'none'},{transform:'translateY(-14px) rotate(-4deg)'},{transform:'none'},{transform:'translateY(-10px) rotate(3deg)'},{transform:'none'}],{duration:1100,easing:'ease-in-out'});
+    await nwait(1150);
+    qm.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-40px) scale(.8)'}],{duration:350,fill:'forwards'});
+    // 2. the knife comes down and cuts
+    await knife.animate([{opacity:0,transform:'translate(420px,-380px) rotate(10deg)'},{opacity:1,transform:'translate(60px,-90px) rotate(2deg)',offset:.55},{opacity:1,transform:'none'}],{duration:800,easing:'ease-in-out',fill:'forwards'}).finished;
+    await knife.animate([{transform:'none'},{transform:'translate(-30px,110px)'}],{duration:380,easing:'ease-in',fill:'forwards'}).finished;
+    await nwait(150);
+    W.cake.style.opacity=0;cut.style.opacity=1;
+    knife.animate([{opacity:1,transform:'translate(-30px,110px)'},{opacity:0,transform:'translate(380px,-320px) rotate(8deg)'}],{duration:600,easing:'ease-in',fill:'forwards'});
+    // 3. the slice separates and slides out to the right (it lives in a layer above every screen from now on)
+    const k1=0.765,sw=664/.8*k1,shh=684/.8*k1;
+    slice.className='';slice.style.cssText=`position:absolute;left:0;top:0;width:${sw}px;height:${shh}px;transform-origin:0 0`;fly.appendChild(slice);QL.appendChild(fly);
+    const at=(x,y,k=1)=>`translate(${x}px,${y}px) scale(${k})`;
+    await slice.animate([{opacity:0,transform:at(1290,640)},{opacity:1,transform:at(1350,650),offset:.25},{opacity:1,transform:at(1479,656)}],{duration:800,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).finished;
+    await nwait(450);
+    // 4. it glides to the middle of the screen
+    await slice.animate([{transform:at(1479,656)},{transform:at(1180-sw/2,828-shh/2)}],{duration:650,easing:'ease-in-out',fill:'forwards'}).finished;
+    // 5. the shop window slides away to the left and the result background comes in from the right
+    const R=await res;R.el.style.transform='translateX(2360px)';R.el.style.opacity=1;
+    W.el.animate([{transform:'none'},{transform:'translateX(-2360px)'}],{duration:850,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+    await R.el.animate([{transform:'translateX(2360px)'},{transform:'none'}],{duration:850,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}).finished;
+    R.el.style.transform='';R.el.getAnimations().forEach(a=>a.cancel());W.el.remove();qCur=R.el;
+    // 6. the plate appears and the slice is set down on it
+    const ck=R.ck,cx=parseFloat(ck.style.left),cy=parseFloat(ck.style.top),f=.62;
+    const pw=1111*.68*f,ph=870*.68*f,px=cx+PL[best][0]*f,py=cy+PL[best][1]*f;
+    plate.className='';plate.style.cssText=`position:absolute;left:${px}px;top:${py}px;width:${pw}px;height:${ph}px;transform-origin:50% 60%`;fly.insertBefore(plate,slice);
+    await plate.animate([{opacity:0,transform:'translateY(40px) scale(.85)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'}).finished;
+    const k2=.70*f/k1,fx=cx+SL[best][0]*f,fy=cy+SL[best][1]*f;
+    await slice.animate([{transform:at(1180-sw/2,828-shh/2)},{transform:at(fx,fy-60,k2),offset:.75},{transform:at(fx,fy,k2)}],{duration:700,easing:'ease-in-out',fill:'forwards'}).finished;
+    // 7. hand over to the real result picture and bring in the cards
+    await ck.animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards'}).finished;
+    fly.remove();R.go();qBusy=false;
+  });
+}
+/* ---------- result → decorating: the visitor's special materials are unlocked ---------- */
+const SPX={"frame":[564,31,1286,463],"star_R":[265,749,265,268],"star_P":[670,749,264,269],"star_M":[1074,750,264,268],"star_H":[1478,750,265,269],"star_C":[1883,748,265,269],"startop":[1078,243,257,261],"box":[330,536,1754,565],"btn":[590,1347,1219,214],"btn_off":[582,1340,1235,225]};
+function qSpecial(){
+  qBusy=true;const T=quizType||'H',ORD='RPMHC';
+  const el=document.createElement('div');el.className='qscr';
+  const bg=nimg('sp_bg.webp',null,'qbg'),frame=nimg('sp_frame.png',SPX.frame),off=nimg('sp_btn_off.png',SPX.btn_off),btn=nimg('sp_btn.png',SPX.btn),box=nimg('sp_box_'+T+'.png',SPX.box);
+  btn.style.opacity=0;box.style.opacity=0;el.append(bg,frame,box,off,btn);
+  const stars=[...ORD].map(t=>{const s=nimg('sp_star_'+t+'.png',SPX['star_'+t]);s.style.opacity=0;el.appendChild(s);return s});
+  const old=qCur;
+  if(old)old.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-80px) scale(.97)'}],{duration:700,easing:'ease-in',fill:'forwards'});
+  qShow(el,[bg,frame,off,btn,box,...stars],700).then(async()=>{
+    frame.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'});
+    for(let i=0;i<5;i++){stars[i].animate([{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.15)',offset:.6},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out',fill:'forwards'});await nwait(110)}
+    await nwait(600);
+    // flash round the five stars, fast at first and slowing down, stopping on the visitor's type
+    const target=ORD.indexOf(T),N=15+target;let d=55;
+    const light=i=>stars.forEach((s,j)=>{s.getAnimations().forEach(a=>a.cancel());s.style.opacity=j===i?1:.32;s.style.transform=j===i?'scale(1.13)':'none';s.style.filter=j===i?'drop-shadow(0 0 26px rgba(255,236,170,.95))':'none'});
+    for(let i=0;i<=N;i++){light(i%5);await nwait(d);d*=1.13}
+    const win=stars[target];
+    await win.animate([{transform:'scale(1.13)'},{transform:'scale(1.32)'},{transform:'scale(1.13)'}],{duration:500,easing:'ease-out'}).finished;
+    await nwait(350);
+    // the chosen star rises to the top, the others and the question frame make room, the materials appear
+    stars.forEach((s,j)=>{if(j!==target)s.animate([{opacity:.32},{opacity:0,transform:'scale(.6)'}],{duration:400,fill:'forwards'})});
+    frame.animate([{opacity:1},{opacity:0,transform:'translateY(-40px)'}],{duration:400,fill:'forwards'});
+    const r=SPX['star_'+ORD[target]],t2=SPX.startop;
+    await win.animate([{transform:'scale(1.13)'},{transform:`translate(${t2[0]-r[0]}px,${t2[1]-r[1]}px) scale(1)`}],{duration:700,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished;
+    win.style.filter='drop-shadow(0 0 18px rgba(255,236,170,.8))';
+    box.style.transformOrigin='50% 0';
+    await box.animate([{opacity:0,transform:'translateY(-20px) scale(.92)'},{opacity:1,transform:'scale(1.02)',offset:.7},{opacity:1,transform:'none'}],{duration:600,easing:'ease-out',fill:'forwards'}).finished;
+    btn.animate([{opacity:0},{opacity:1}],{duration:400,fill:'forwards'});off.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'});
+    btn.style.pointerEvents='auto';btn.style.cursor='pointer';btn.classList.add('qhot');
+    btn.onclick=()=>{if(btn.dataset.go)return;btn.dataset.go=1;qBusy=true;qFinish()};
+    qBusy=false});
 }
 function qQuestion(n,pre){
-  if(n===5)return qQ5();
   const el=document.createElement('div');el.className='qscr';const bg=pre||qimg('q'+n+'_q');el.appendChild(bg);
   const opt=qBuildOptions(n);              // decode the option screens while the clerk is talking
   const go=qType(el,'q'+n,()=>qShow(opt.el,opt.imgs,380));
   qShow(el,[bg],500).then(go);
 }
+// ---------- ver.261130 option screens ----------
+const QN={"pill1":[1036,34,289,83],"pill2":[1035,34,290,83],"pill3":[1035,34,289,83],"pill4":[1035,33,290,84],"pill5":[1035,34,290,83],"q2box":[429,505,1553,966],"q2say":[733,194,915,200],"q2boom":[389,198,1804,1273],"q2flat":[-40,800,2160,880],
+"q2_A":[125,267],"q2_B":[1255,268],"q2_C":[125,531],"q2_D":[1255,531],"q2_E":[1255,794],
+"q4cake":[551,670,1286,903],"q4fall":[602,710,1194,803],"q4_A":[84,952,458,430],"q4_B":[310,358,453,450],"q4_C":[939,206,485,438],"q4_D":[1595,390,445,460],"q4_E":[1808,948,461,453],
+"q1":{"A":[925,368,1380,902],"B":[927,375,1377,903],"C":[913,386,1391,908],"D":[896,391,1409,906],"E":[883,388,1421,905]},
+"q5off":{"A":[44,110],"B":[64,108],"C":[51,112],"D":[54,134],"E":[61,145]}};
+const LET='ABCDE';
+const nimg=(n,r,cls)=>{const i=new Image();i.decoding='async';i.draggable=false;i.alt='';i.src='q/n/'+n;i.className='qn'+(cls?' '+cls:'');
+  if(r)i.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;return i};
+const nwait=(ms)=>new Promise(r=>setTimeout(r,ms));
 function qBuildOptions(n){
   const el=document.createElement('div');el.className='qscr';
-  const keys=['all','A','B','C','D','E'],imgs=keys.map(k=>{const i=qimg(`q${n}_${k}`);el.appendChild(i);return i});
+  const add=(i)=>{el.appendChild(i);return i};
+  add(nimg(n===2||n===4?'bgB.webp':'bgY.webp',null,'qbg'));
   const nx=document.createElement('div');nx.className='qnext';
   nx.innerHTML='下一題<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>';
-  const show=i=>{imgs.forEach((m,j)=>m.classList.toggle('on',j===(i==null?0:i+1)));nx.classList.toggle('ready',i!=null)};show(qAns[n-1]);
-  QG.hits['q'+n].forEach((r,i)=>{const h=qdiv('qhit',r);h.onclick=()=>{if(qBusy)return;qAns[n-1]=i;show(i)};el.appendChild(h)});
+  const pick=i=>{qAns[n-1]=i;nx.classList.toggle('ready',i!=null)};
   nx.onclick=()=>{if(qBusy||qAns[n-1]==null)return;qBusy=true;
     const nextImg=n<4?qimg('q'+(n+1)+'_q'):null;
-    const after=()=>{qBusy=false;n<5?qQuestion(n+1,nextImg):qResult()};
+    const after=()=>{qBusy=false;n===4?qWindow(img=>qQuestion(5,img)):n<5?qQuestion(n+1,nextImg):qCut()};
     if(nextImg)ready_([nextImg]).then(after);else after()};
-  el.appendChild(nx);
-  ready_(imgs);return {el,imgs};
+  ({1:q1Opt,2:q2Opt,3:q35Opt,4:q4Opt,5:q35Opt})[n](n,el,add,pick);
+  add(nimg('pill'+n+'.webp',QN['pill'+n]));
+  el.appendChild(nx);if(qAns[n-1]!=null)pick(qAns[n-1]);
+  const imgs=[...el.querySelectorAll('img')];ready_(imgs);return {el,imgs};
+}
+/* Q1: spin the cake plate up/down; the slice facing right pops out and shows its cake card */
+function q1Opt(n,el,add,pick){
+  const R=740,P=104,NS='http://www.w3.org/2000/svg',rad=a=>a*Math.PI/180;
+  const sec=(r)=>`M0 0L${r*Math.cos(rad(-36))} ${r*Math.sin(rad(-36))}A${r} ${r} 0 0 1 ${r*Math.cos(rad(36))} ${r*Math.sin(rad(36))}Z`;
+  let dots='';for(let a=-31.5;a<=31.6;a+=9)dots+=`<circle cx="${676*Math.cos(rad(a))}" cy="${676*Math.sin(rad(a))}" r="15"/>`;
+  let g='';for(let i=0;i<5;i++)g+=`<g class="sp" data-i="${i}"><g class="sec"><path class="f" d="${sec(R)}" fill="#f8f6ea" stroke="#ece6d2" stroke-width="3" stroke-linejoin="round"/><g class="dt" fill="#fff">${dots}</g>
+    <g class="lt"><circle r="68" fill="none" stroke="#bda98a" stroke-width="6"/><circle class="bd" r="68" fill="#643d16" opacity="0"/><text class="tx" y="30" text-anchor="middle" font-size="86" font-weight="700" fill="#b8a283" font-family="GenSenRounded2 TW,sans-serif">${LET[i]}</text></g></g></g>`;
+  el.insertAdjacentHTML('beforeend',`<svg class="q1w" viewBox="-900 -900 1800 1800"><defs><filter id="q1sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#9a7a3a" flood-opacity=".28"/></filter></defs>
+    <circle r="${R+24}" fill="#fdfcf6" filter="url(#q1sh)"/><g class="rot">${g}</g></svg>`);
+  const svg=el.lastElementChild,rot=svg.querySelector('.rot'),sps=[...svg.querySelectorAll('.sp')];
+  el.insertAdjacentHTML('beforeend','<svg class="qn" style="left:560px;top:120px;width:260px;height:260px" viewBox="0 0 260 260" fill="none" stroke="#6b4526" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M30 34C120 52 180 110 206 214"/><path d="M168 186 206 222 232 176"/></svg>');
+  const tip=document.createElement('div');tip.className='q1tip';tip.innerHTML='轉動轉盤，<br>點選你想要的蛋糕';el.appendChild(tip);
+  const cards={};LET.split('').forEach(L=>{const r=QN.q1[L],d=document.createElement('div');d.className='q1c';
+    d.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px;opacity:0;pointer-events:none`;
+    const im=nimg('q1_card_'+L+'.webp');im.className='';d.appendChild(im);el.appendChild(d);cards[L]=d;
+  });
+  let ang=0,sel=0,shown=null;
+  const norm=a=>((a%360)+360)%360;
+  function layout(){sps.forEach((sp,i)=>{const a=ang+i*72,on=i===sel&&!drag;
+      sp.setAttribute('transform',`rotate(${a})`);
+      const sc=sp.querySelector('.sec');sc.style.transform=on?`translateX(${P}px)`:'';
+      sc.querySelector('.f').setAttribute('fill',on?'#f4da9e':'#f8f6ea');sc.querySelector('.f').setAttribute('stroke',on?'#fff':'#ece6d2');sc.querySelector('.f').setAttribute('stroke-width',on?22:3);
+      sc.querySelector('.f').style.filter=on?'url(#q1sh)':'';
+      sp.querySelector('.lt').setAttribute('transform',`translate(${on?390:400} 0) rotate(${-a})`);
+      sp.querySelector('.bd').setAttribute('opacity',on?1:0);sp.querySelector('.tx').setAttribute('fill',on?'#fff':'#b8a283');
+      if(on)rot.appendChild(sp)})}
+  function paint(){const L=LET[sel];
+    if(shown!==L){const old=shown&&cards[shown];if(old){old.style.pointerEvents='none';old.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate(60px,40px) rotate(4deg)'}],{duration:260,fill:'forwards',easing:'ease-in'})}
+      const c=cards[L];c.animate([{opacity:0,transform:'translate(-120px,-30px) rotate(-7deg) scale(.9)'},{opacity:1,transform:'none'}],{duration:480,delay:120,fill:'forwards',easing:'cubic-bezier(.3,1.4,.5,1)'});shown=L}
+    pick(sel)}
+  let drag=null;
+  svg.addEventListener('pointerdown',e=>{if(qBusy)return;svg.setPointerCapture(e.pointerId);drag={y:e.clientY,a:ang,t:performance.now(),v:0};svg.style.cursor='grabbing';
+    sps.forEach(sp=>sp.querySelector('.sec').style.transition='none');layout();
+    sps.forEach(sp=>sp.querySelector('.sec').style.transition='')});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const k=stageK();const dy=(e.clientY-drag.y)/k;
+    const na=drag.a+dy*.13,now=performance.now();drag.v=(na-ang)/Math.max(8,now-drag.t);drag.t=now;ang=na;layout()});
+  const up=e=>{if(!drag)return;const moved=Math.abs(ang-drag.a)>2,v=drag.v;drag=null;svg.style.cursor='';
+    let target=Math.round((ang+v*160)/72)*72;if(!moved){ // a tap: bring the tapped slice round
+      const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1800-900,y=(e.clientY-r.top)/r.height*1800-900;
+      const a=Math.atan2(y,x)*180/Math.PI;target=Math.round((ang-a)/72)*72}
+    const from=ang,t0=performance.now();sel=norm(Math.round(-target/72)*72)/72%5;
+    const step=t=>{const p=Math.min(1,(t-t0)/380),e2=1-Math.pow(1-p,3);ang=from+(target-from)*e2;layout();if(p<1)requestAnimationFrame(step);else{ang=target;layout();paint()}};requestAnimationFrame(step)};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  if(qAns[n-1]!=null){sel=qAns[n-1];ang=-sel*72}
+  layout();paint();
+  // a little wiggle so it is obvious the plate turns
+  el._onShow=()=>setTimeout(()=>{if(drag)return;const a0=ang,t0=performance.now();const w=t=>{if(drag)return;const p=(t-t0)/1400;if(p>=1){ang=a0;layout();return}
+    ang=a0+Math.sin(p*Math.PI*2)*9*(1-p);layout();requestAnimationFrame(w)};requestAnimationFrame(w)},1300);
+}
+function stageK(){const r=document.getElementById('stage').getBoundingClientRect();return r.width/2360||1}
+/* Q2: pull a ribbon end → the box bursts open → options float out */
+function q2Opt(n,el,add,pick){
+  const box=add(nimg('q2_box.webp',QN.q2box)),say=add(nimg('q2_say.webp',QN.q2say));
+  say.animate([{transform:'translateY(-30px)',opacity:0},{transform:'none',opacity:1}],{duration:500,delay:300,fill:'backwards',easing:'cubic-bezier(.3,1.5,.5,1)'});
+  const boom=nimg('q2_boom.webp',QN.q2boom);boom.style.opacity=0;add(boom);
+  const flat=nimg('q2_flat.webp',QN.q2flat);flat.style.opacity=0;add(flat);
+  const opts=LET.split('').map((L,i)=>{const d=document.createElement('div');d.className='qopt';const p=QN['q2_'+L];
+    d.style.cssText=`left:${p[0]}px;top:${p[1]}px;width:978px;height:182px;display:none`;
+    const u=nimg('q2_u_'+L+'.webp');u.className='u';const s=nimg('q2_s_'+L+'.webp');s.className='s';d.append(u,s);
+    d.onclick=()=>{if(qBusy)return;pick(i);opts.forEach((o,j)=>o.classList.toggle('on',j===i))};el.appendChild(d);return d});
+  const tails=[[448,1369,-1],[1959,1369,1]].map(([x,y,dir])=>{const t=document.createElement('div');t.className='q2tail';t.style.left=x+'px';t.style.top=y+'px';el.appendChild(t);return [t,x,y,dir]});
+  const hand=document.createElement('div');hand.className='qhand';hand.innerHTML=HAND_SVG;hand.style.cssText='left:1990px;top:1380px;--hx:80px;--hy:40px';el.appendChild(hand);
+  let opened=false;
+  tails.forEach(([t,x,y,dir])=>{let st=null;
+    t.addEventListener('pointerdown',e=>{if(qBusy||opened)return;t.setPointerCapture(e.pointerId);st={x:e.clientX,y:e.clientY};hand.style.display='none'});
+    t.addEventListener('pointermove',e=>{if(!st)return;const k=stageK(),dx=(e.clientX-st.x)/k,dy=(e.clientY-st.y)/k,d=Math.hypot(dx,dy);
+      t.style.transform=`translate(${dx}px,${dy}px)`;box.style.transform=`translate(${dx*.06}px,${dy*.04}px) rotate(${dir*Math.min(d,300)*.008}deg)`;
+      if(d>230){st=null;burst()}});
+    const end=()=>{if(!st)return;st=null;t.animate([{transform:t.style.transform},{transform:'none'}],{duration:300,easing:'cubic-bezier(.3,1.6,.5,1)'});t.style.transform='';
+      box.animate([{transform:box.style.transform},{transform:'none'}],{duration:400,easing:'cubic-bezier(.3,1.6,.5,1)'});box.style.transform=''};
+    t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end)});
+  async function burst(){opened=true;qBusy=true;tails.forEach(([t])=>t.remove());hand.remove();
+    say.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});
+    await box.animate([{transform:box.style.transform||'none'},{transform:'rotate(-3deg) scale(1.03)'},{transform:'rotate(3deg) scale(1.05)'},{transform:'rotate(-2deg) scale(1.08,0.95)'},{transform:'scale(1.12,0.9)'}],{duration:520,fill:'forwards'}).finished;
+    box.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});
+    boom.style.transformOrigin='50% 75%';boom.animate([{opacity:0,transform:'scale(.55,.4)'},{opacity:1,transform:'scale(1.08)',offset:.55},{opacity:1,transform:'scale(1)'}],{duration:620,fill:'forwards',easing:'cubic-bezier(.2,1.4,.5,1)'});
+    confetti(el,1180,820,90);
+    await nwait(1700);
+    boom.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-40px) scale(1.05)'}],{duration:500,fill:'forwards'});
+    flat.animate([{opacity:0,transform:'translateY(60px)'},{opacity:1,transform:'none'}],{duration:600,fill:'forwards',easing:'ease-out'});
+    opts.forEach((o,i)=>{o.style.display='';o.animate([{opacity:0,transform:'translateY(70px) scale(.6)'},{opacity:1,transform:'none'}],{duration:520,delay:250+i*110,fill:'backwards',easing:'cubic-bezier(.3,1.5,.5,1)'});
+      o.classList.add('qfl');o.style.animationDelay=(-i*.7)+'s'});
+    await nwait(900);qBusy=false}
+  if(qAns[n-1]!=null){opened=true;tails.forEach(([t])=>t.remove());hand.remove();box.style.opacity=0;say.style.opacity=0;flat.style.opacity=1;
+    opts.forEach((o,i)=>{o.style.display='';o.classList.add('qfl');o.style.animationDelay=(-i*.7)+'s';o.classList.toggle('on',i===qAns[n-1])})}
+}
+const HAND_SVG='<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M38 92C30 80 18 68 16 58c-2-7 6-11 12-6l8 8V18c0-6 9-6 9 0v26c0-6 9-6 9 0v4c0-6 9-6 9 0v5c0-6 9-6 9 0v18c0 9-4 15-8 21Z" fill="#fff" stroke="#6b4526" stroke-width="4" stroke-linejoin="round"/></svg>';
+function confetti(el,cx,cy,N){const C=['#d84b3c','#f2b84b','#7cc4b2','#7c9ee0','#f5a0b5','#fff6c0','#a5c95d'];
+  for(let i=0;i<N;i++){const d=document.createElement('div');d.className='cf';const w=14+Math.random()*18,h=Math.random()<.4?w:w*.45;
+    d.style.cssText=`width:${w}px;height:${h}px;background:${C[i%C.length]};${Math.random()<.3?'border-radius:50%':''}`;el.appendChild(d);
+    const a=-Math.PI/2+(Math.random()-.5)*2.6,v=500+Math.random()*900,tx=Math.cos(a)*v,ty=Math.sin(a)*v,r=Math.random()*900-450;
+    d.animate([{transform:`translate(${cx}px,${cy}px) rotate(0)`,opacity:1},{transform:`translate(${cx+tx*.8}px,${cy+ty*.8}px) rotate(${r*.6}deg)`,opacity:1,offset:.45},{transform:`translate(${cx+tx}px,${cy+ty+700}px) rotate(${r}deg)`,opacity:0}],{duration:1600+Math.random()*900,easing:'cubic-bezier(.15,.7,.4,1)',fill:'forwards'}).finished.then(()=>d.remove())}}
+/* Q3 & Q5: swipeable card carousel; the pill under it shows (and selects) the centre card */
+function q35Opt(n,el,add,pick){
+  const q=n,trk=document.createElement('div');trk.className='q3trk';el.appendChild(trk);
+  const cards=LET.split('').map((L,i)=>{const c=document.createElement('div');c.className='q3card';
+    let im;if(q===3){im=nimg('q3_ing_'+L+'.webp');im.className='';im.style.cssText='left:50%;top:50%;transform:translate(-50%,-50%) scale(.84)'}
+    else{im=nimg('q5_card_'+L+'.webp');im.className='';const o=QN.q5off[L];im.style.cssText=`left:${o[0]}px;top:${o[1]}px`}
+    c.appendChild(im);c._im=im;trk.appendChild(c);return c});
+  const PW=q===3?1370:1556,PH=Math.round(PW*(q===3?225/1225:231/1262)),pill=document.createElement('div');pill.className='q3pill';
+  pill.style.cssText=`left:${1189-PW/2}px;top:${q===3?1176:1166}px;width:${PW}px;height:${PH}px`;el.appendChild(pill);
+  const pu={},ps={};LET.split('').forEach(L=>{pu[L]=nimg(`q${q}_u_${L}.webp`);ps[L]=nimg(`q${q}_s_${L}.webp`);pu[L].className=ps[L].className='';pill.append(pu[L],ps[L])});
+  let f=qAns[n-1]!=null?qAns[n-1]:0,cur=-1;
+  const G=u=>{const a=Math.abs(u),s=Math.sign(u);return s*(a<=1?a*748:a<=2?748+(a-1)*640:1388+(a-2)*640)};
+  const wrap=u=>{u=((u%5)+5)%5;return u>2.5?u-5:u};
+  function layout(){cards.forEach((c,i)=>{const u=wrap(f-i),k=1-.282*Math.min(Math.abs(u),1);
+      c.style.transform=`translate(${1189+G(u)}px,666px) scale(${k})`;c.style.zIndex=10-Math.round(Math.abs(u)*2);c._im.style.opacity=(1-.65*Math.min(1,Math.abs(u))).toFixed(3)});
+    const ci=((Math.round(f)%5)+5)%5;if(ci!==cur){cur=ci;pick(ci);LET.split('').forEach((L,i)=>{pu[L].style.opacity=0;ps[L].style.opacity=i===ci?1:0})
+      pill.animate([{transform:'scale(.96)',opacity:.6},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})}}
+  const sel=()=>{if(qBusy)return;pick(cur);cur=-1;layout();pill.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:320,easing:'ease-out'})};
+  let drag=null,anim=null;
+  const go=(t)=>{cancelAnimationFrame(anim);const from=f,t0=performance.now();const st=tt=>{const p=Math.min(1,(tt-t0)/420),e=1-Math.pow(1-p,3);f=from+(t-from)*e;layout();if(p<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)};
+  trk.addEventListener('pointerdown',e=>{if(qBusy)return;trk.setPointerCapture(e.pointerId);cancelAnimationFrame(anim);drag={x:e.clientX,f,t:performance.now(),v:0,moved:0,target:e.target.closest('.q3card')}});
+  trk.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)/stageK();drag.moved=Math.max(drag.moved,Math.abs(dx));
+    const nf=drag.f+dx/748,now=performance.now();drag.v=(nf-f)/Math.max(8,now-drag.t);drag.t=now;f=nf;layout()});
+  const up=()=>{if(!drag)return;const d=drag;drag=null;
+    if(d.moved<12&&d.target){const i=cards.indexOf(d.target),u=wrap(f-i);if(Math.abs(u)<.5)return;go(f-u);return}
+    go(Math.round(f+Math.max(-1,Math.min(1,d.v*180))))};
+  trk.addEventListener('pointerup',up);trk.addEventListener('pointercancel',up);
+  layout();
+  // first time: nudge the row so it is clear it slides
+  if(qAns[n-1]==null)el._onShow=()=>setTimeout(()=>{if(drag||f!==0)return;const t0=performance.now();const w=t=>{if(drag)return;const p=(t-t0)/1300;if(p>=1){f=0;layout();return}f=Math.sin(p*Math.PI*2)*.12*(1-p);layout();requestAnimationFrame(w)};requestAnimationFrame(w)},1100);
+}
+/* Q4: the cake wobbles and collapses; blueberries roll off and become the answer bubbles */
+function q4Opt(n,el,add,pick){
+  const cake=add(nimg('q4_cake.webp',QN.q4cake)),fall=nimg('q4_fall.webp',QN.q4fall);fall.style.opacity=0;add(fall);
+  const box=document.createElement('div');box.style.cssText='position:absolute;inset:0';el.appendChild(box);
+  const bs=LET.split('').map((L,i)=>{const r=QN['q4_'+L],d=document.createElement('div');d.className='q4b';
+    d.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px;opacity:0;pointer-events:none`;
+    const im=nimg('q4_'+L+'.webp');im.className='';d.appendChild(im);box.appendChild(d);
+    d.onclick=()=>{if(qBusy)return;pick(i);box.classList.add('q4dim');bs.forEach(([b],j)=>b.classList.toggle('on',j===i))};return [d,im]});
+  const show=()=>bs.forEach(([d])=>{d.style.opacity='';d.style.pointerEvents=''});
+  if(qAns[n-1]!=null){cake.style.opacity=0;fall.style.opacity=1;show();box.classList.add('q4dim');bs[qAns[n-1]][0].classList.add('on');bs.forEach(([d],i)=>{d.classList.add('qfl');d.style.animationDelay=(-i*.6)+'s'});return}
+  el._onShow=()=>(async()=>{await nwait(900);qBusy=true;
+    cake.style.transformOrigin='50% 90%';
+    await cake.animate([{transform:'none'},{transform:'rotate(-2.5deg)'},{transform:'rotate(2deg)'},{transform:'rotate(-4deg) skewX(3deg)'},{transform:'rotate(5deg) skewX(-5deg) scaleY(.96)'}],{duration:900,easing:'ease-in-out',fill:'forwards'}).finished;
+    cake.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'});fall.style.transformOrigin='50% 90%';
+    fall.animate([{opacity:0,transform:'scaleY(1.08) rotate(3deg)'},{opacity:1,transform:'scaleY(.94)',offset:.5},{opacity:1,transform:'none'}],{duration:520,fill:'forwards',easing:'ease-out'});
+    // blueberries roll down to the five answer spots
+    const top=[[1130,730],[1190,716],[1250,730],[1160,755],[1225,752]];
+    await Promise.all(bs.map(([d],i)=>new Promise(async res=>{await nwait(200+i*170);
+      const r=QN['q4_'+LET[i]],tx=r[0]+r[2]/2,ty=r[1]+r[3]/2,[sx,sy]=top[i],b=document.createElement('div');b.className='berry';box.appendChild(b);
+      const kf=[];for(let k=0;k<=24;k++){const p=k/24,x=sx+(tx-sx)*p,arc=Math.min(sy,ty)-260-Math.abs(tx-sx)*.12,y=(1-p)*(1-p)*sy+2*p*(1-p)*arc+p*p*ty;kf.push({transform:`translate(${x}px,${y}px) rotate(${p*540}deg)`})}
+      await b.animate(kf,{duration:820,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).finished;
+      b.animate([{transform:`translate(${tx}px,${ty}px) scale(1)`,opacity:1},{transform:`translate(${tx}px,${ty}px) scale(${r[2]/70})`,opacity:0}],{duration:420,fill:'forwards',easing:'ease-out'}).finished.then(()=>b.remove());
+      d.style.pointerEvents='';d.style.opacity='';d.animate([{opacity:0,transform:'scale(.15)'},{opacity:1,transform:'scale(1.08)',offset:.6},{opacity:1,transform:'none'}],{duration:560,easing:'ease-out'});
+      await nwait(560);d.classList.add('qfl');d.style.animationDelay=(-i*.6)+'s';res()})));
+    qBusy=false})();
 }
 // soft silhouettes of people strolling past the window, on the outside of the shop
 const WK_FIG=[
@@ -1613,8 +2049,8 @@ function walkerSVG(f,col){
   const r=(a,cls)=>`<rect class="${cls}" x="${a[0]-a[2]/2}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="${a[2]/2}"/>`;
   return `<svg width="${f.w}" height="${f.h}" viewBox="0 0 ${f.w} ${f.h}" fill="${col}" style="color:${col}"><g class="bob">${r(f.arms[0],'ar')}${r(f.legs[0],'lg')}${r(f.legs[1],'lg lg2')}${f.body}${r(f.arms[1],'ar ar2')}</g></svg>`;
 }
-function addWalkers(el){
-  const box=document.createElement('div');box.className='walkers';el.appendChild(box);let n=0,alive=true;
+function addWalkers(el,glass){
+  const box=document.createElement('div');box.className='walkers'+(glass?' glass':'');el.appendChild(box);let n=0,alive=true;
   const COLS=['#5d5794','#6b6aa6','#4f6a8f','#7a6696','#5f7f9a','#86719e'];
   const spawn=()=>{if(!alive||!el.isConnected){alive=false;return}
     const f=WK_FIG[n%3===2?2:Math.floor(Math.random()*2)],dir=Math.random()<.5?1:-1,k=.6+Math.random()*.18,dur=10000+Math.random()*5000;
@@ -1654,10 +2090,10 @@ const RES_TXT={
      stuck:'你對身邊人的感受有著無比敏銳的雷達，但這份體貼背後往往藏著對破壞氣氛或被人疏離的隱隱擔憂。為了維護關係的和諧與周圍人的期待，你習慣先去照顧別人，卻往往把自己的喜好與情緒排在最後面；長期的自我壓抑容易讓你在心底積累無聲的疲憊，而且因為太依賴安全熟悉的相處模式，每當關係或環境面臨變動時，你內心的不安會比任何人都強烈。'},
 };
 const resImg=(src,cls)=>{const i=new Image();i.decoding='async';i.draggable=false;i.alt='';i.src=src;if(cls)i.className=cls;return i};
-const LAY='AB';
+const LAY='C';
 function splitGold(t){const m=t.match(/^[^。；！]*[。；！]/);return m?[m[0],t.slice(m[0].length)]:[t,'']}
-function qResult(){
-  const sc={C:0,H:0,R:0,P:0,M:0};qAns.forEach((a,i)=>{const s=SCORE[i+1][a];sc[s[0]]+=2;sc[s[1]]+=1});
+function qResult(opt){
+  opt=opt||{};const sc={C:0,H:0,R:0,P:0,M:0};qAns.forEach((a,i)=>{const s=SCORE[i+1][a];sc[s[0]]+=2;sc[s[1]]+=1});
   let best='H';[...'HCRPM'].forEach(t=>{if(sc[t]>sc[best])best=t});quizType=best;
   const T=TYPES[best],X=RES_TXT[best],C=T.color;
   const el=document.createElement('div');el.className='qscr';
@@ -1671,6 +2107,7 @@ function qResult(){
   const gold=LAY!=='A';
   const inner=([ic,h,tg,txt])=>{const [g,r]=splitGold(txt);
     return `<h3><span class="ic">${ic}</span>${h}${tg}</h3>`+(gold?`<p class="gold">${g}</p>${r?`<p class="rest">${r}</p>`:''}`:`<p class="body">${txt}</p>`)};
+  if(LAY==='C')return resC(el,T,X,C,secs,inner,best,bg,ck,opt);
   const box=document.createElement('div');box.className='lc';box.style.cssText=`--c:${C};--tape:${C}55`;
   const rib=resImg('q/res/rib_'+best+'.png','rs-rib');
   if(LAY==='B'){box.style.cssText+=';left:1000px;top:146px;width:1200px;height:1200px';
@@ -1692,6 +2129,43 @@ function qResult(){
     while(!fitOnce()&&k>.66)k-=.02};
   qShow(el,[bg,rib,ck],500).then(lay);requestAnimationFrame(lay);
 }
+// layout C (preview): "你是什麼樣的人" above the cake on the left, the other two cards on the right
+function resC(el,T,X,C,secs,inner,best,bg,ck,opt){
+  el.classList.add('layC');ck.style.cssText='left:265px;top:600px;transform:scale(.62)';
+  const L=document.createElement('div');L.className='lc';L.style.cssText=`--c:${C};--tape:${C}55;left:150px;top:233px;width:880px;height:420px`;
+  const R2=document.createElement('div');R2.className='lc';R2.style.cssText=`--c:${C};--tape:${C}55;left:1118px;top:182px;width:1040px;height:1190px`;
+  const mk=(x,n,host,rot)=>{const c=document.createElement('div');c.className='rcd';c.innerHTML=inner(x);c.style.cssText=`animation-delay:${.45+n*.3}s;transform:rotate(${rot}deg)`;host.appendChild(c);return c};
+  mk(secs[0],0,L,-.6);mk(secs[1],1,R2,.5);mk(secs[2],2,R2,-.4);
+  const rib=resImg('q/res/rib_'+best+'.png','rs-rib');rib.style.cssText='left:330px;top:1395px;width:490px';
+  el.append(L,R2,rib);
+  const go=document.createElement('div');go.className='rs-btn';go.appendChild(resImg('q/res/btn_'+best+'.png'));
+  const sh=document.createElement('div');sh.className='qshine';go.appendChild(sh);
+  go.onclick=()=>{if(qBusy)return;qBusy=true;qSpecial()};el.appendChild(go);
+  let laid=false;const lay=()=>{if(laid)return;let k=1;const fit=()=>{[L,R2].forEach(b=>b.style.setProperty('--k',k));
+      const c0=L.firstChild;const okL=c0.offsetHeight<=440;
+      const cs=[...R2.children],tot=cs.reduce((a,c)=>a+c.offsetHeight,0),G=64,y0=Math.max(0,(1190-tot-G)/2);
+      cs[0].style.top=y0+'px';cs[1].style.top=(y0+cs[0].offsetHeight+G)+'px';
+      return okL&&tot+G<=1190};
+    while(!fit()&&k>.66)k-=.02;
+    // cake sits right under the first card
+    // swapped: cake + type label on top, "你是什麼樣的人" below, its bottom level with the right column
+    // card bottom level with the bottom of the button; cake + label keep the same distance above the card
+    const h=L.firstChild.offsetHeight,rb=R2.lastChild,bot=182+parseFloat(rb.style.top)+rb.offsetHeight,BTN=1309+131;
+    const gap=Math.max(780,bot-h)-729;L.style.top=(BTN-h)+'px';const d=BTN-h-729-gap;
+    ck.style.top=(55+d-60)+'px';rib.style.top=(729+d-60)+'px';
+    // centre the whole composition inside the frame (frame ≈ x 104–2263, y 97–1541)
+    const box=(e)=>{const r=e.getBoundingClientRect(),st=stage.getBoundingClientRect(),k=st.width/2360;return [(r.left-st.left)/k,(r.top-st.top)/k,(r.right-st.left)/k,(r.bottom-st.top)/k]};
+    let ckTop=0;try{const c=document.createElement('canvas'),W=ck.naturalWidth,H=ck.naturalHeight;c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(ck,0,0);
+      const d2=x.getImageData(0,0,W,H).data;outer:for(let y=0;y<H;y+=2)for(let xx=0;xx<W;xx+=4)if(d2[(y*W+xx)*4+3]>40){ckTop=y/H;break outer}}catch(e){}
+    const cb=box(ck);const parts=[[cb[0],cb[1]+(cb[3]-cb[1])*ckTop,cb[2],cb[3]],box(rib),box(L.firstChild),...[...R2.children].map(box),box(go)];
+    const x0=Math.min(...parts.map(b=>b[0])),y0=Math.min(...parts.map(b=>b[1])),x1=Math.max(...parts.map(b=>b[2])),y1=Math.max(...parts.map(b=>b[3]));
+    const dx=Math.round((104+2263)/2-(x0+x1)/2),dy=Math.round((97+1541)/2-(y0+y1)/2);
+    [ck,rib,L,R2,go].forEach(e=>{e.style.left=(parseFloat(getComputedStyle(e).left)+dx)+'px';e.style.top=(parseFloat(getComputedStyle(e).top)+dy)+'px'})};
+  if(opt.intro){ // built hidden under the cut-cake animation, which then slides it in
+    el.classList.add('hold');ck.style.opacity=0;el.style.opacity=0;QL.appendChild(el);
+    return ready_([bg,rib,ck]).then(()=>{lay();laid=true;return {el,ck,go:()=>el.classList.remove('hold')}})}
+  qShow(el,[bg,rib,ck],500).then(()=>{lay();laid=true});
+}
 function qFinish(){
   QL.animate([{opacity:1},{opacity:0}],{duration:800,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>{
     QL.hidden=true;QL.innerHTML='';qCur=null;qBusy=false;});
@@ -1700,17 +2174,18 @@ function qFinish(){
 // add #cake to the link to skip the quiz and open straight on the decorating table
 const CAKE_ONLY=/^#cake$/i.test(location.hash);
 let ready=false,quizDone=CAKE_ONLY;
-function beginEditor(){t0=performance.now();opT=[];mqLog=[];undoN=0;lastSum=null;trackActions();startMarquee();}
+function beginEditor(){pvN=0;setStar(quizType);t0=performance.now();opT=[];mqLog=[];undoN=0;lastSum=null;trackActions();startMarquee();}
 function openQuiz(){ // back to the shop door for the next visitor
   quizDone=false;qAns=[];qBusy=false;QL.getAnimations().forEach(a=>a.cancel());QL.style.opacity=1;QL.hidden=false;qDoor();
 }
 // download every quiz picture in the background so each screen is ready when it is needed
-const QFILES=['q1','q2','q3','q4'].flatMap(q=>['_q','_all','_A','_B','_C','_D','_E'].map(s=>q+s)).concat(['q5_q','q5_lit','q5_all','q5_A','q5_B','q5_C','q5_D','q5_E'],[...'RMPCH'].flatMap(t=>['res/bg0_'+t]));
-if(CAKE_ONLY||RECEIPT)QL.hidden=true;else{openQuiz();QFILES.forEach((f,i)=>setTimeout(()=>{const im=new Image();im.src='q/'+f+'.webp'},i*60))}
+const QFILES=['open','q1_q','q2_q','q3_q','q4_q','q5_q',...[...'RMPCH'].map(t=>'res/bg0_'+t)];
+if(CAKE_ONLY||RECEIPT)QL.hidden=true;else{openQuiz();QFILES.forEach((f,i)=>setTimeout(()=>{const im=new Image();im.src='q/'+f+'.webp'},i*60));
+  ['bgB.webp', 'bgY.webp', 'pill1.webp', 'pill2.webp', 'pill3.webp', 'pill4.webp', 'pill5.webp', 'plate_C.png', 'plate_H.png', 'plate_M.png', 'plate_P.png', 'plate_R.png', 'q1_arrow.webp', 'q1_card_A.webp', 'q1_card_B.webp', 'q1_card_C.webp', 'q1_card_D.webp', 'q1_card_E.webp', 'q2_boom.webp', 'q2_box.webp', 'q2_flat.webp', 'q2_s_A.webp', 'q2_s_B.webp', 'q2_s_C.webp', 'q2_s_D.webp', 'q2_s_E.webp', 'q2_say.webp', 'q2_u_A.webp', 'q2_u_B.webp', 'q2_u_C.webp', 'q2_u_D.webp', 'q2_u_E.webp', 'q3_ing_A.webp', 'q3_ing_B.webp', 'q3_ing_C.webp', 'q3_ing_D.webp', 'q3_ing_E.webp', 'q3_s_A.webp', 'q3_s_B.webp', 'q3_s_C.webp', 'q3_s_D.webp', 'q3_s_E.webp', 'q3_u_A.webp', 'q3_u_B.webp', 'q3_u_C.webp', 'q3_u_D.webp', 'q3_u_E.webp', 'q4_A.webp', 'q4_B.webp', 'q4_C.webp', 'q4_D.webp', 'q4_E.webp', 'q4_cake.webp', 'q4_fall.webp', 'q5_card_A.webp', 'q5_card_B.webp', 'q5_card_C.webp', 'q5_card_D.webp', 'q5_card_E.webp', 'q5_s_A.webp', 'q5_s_B.webp', 'q5_s_C.webp', 'q5_s_D.webp', 'q5_s_E.webp', 'q5_u_A.webp', 'q5_u_B.webp', 'q5_u_C.webp', 'q5_u_D.webp', 'q5_u_E.webp', 'slice_C.png', 'slice_H.png', 'slice_M.png', 'slice_P.png', 'slice_R.png', 'sp_bg.webp', 'sp_box_C.png', 'sp_box_H.png', 'sp_box_M.png', 'sp_box_P.png', 'sp_box_R.png', 'sp_btn.png', 'sp_btn_off.png', 'sp_frame.png', 'sp_star_C.png', 'sp_star_H.png', 'sp_star_M.png', 'sp_star_P.png', 'sp_star_R.png', 'win_bg.webp', 'win_bgd.webp', 'win_cake.png', 'win_cut.png', 'win_knife.png', 'win_q.png', 'win_stand.png'].forEach((f,i)=>setTimeout(()=>{const im=new Image();im.src='q/n/'+f},400+i*40))}
 /* ---------- boot ---------- */
-const PRE=['finger.png','mq_0.png','mq_1.png','mq_2.png','mq_3.png','mq_4.png','bg.jpg','table.png','panel.png','btn_reset.png','btn_undo.png','btn_ship.png','storefront_bg.jpg','drip_src.png'];
+const PRE=['finger.png','mq_0.png','mq_1.png','mq_2.png','mq_3.png','mq_4.png','bg2.jpg','storefront_bg.jpg','drip_src.png','dlg_r.png','dlg_p.png','dlg_g.png','dlg_y.png','dlg_t.png','face_0.png','face_1.png','face_2.png',...[0,1,2,3,4,5].map(i=>`cakem_${i}.png`),...Object.keys(SPMETA).map(k=>k+'.png')];
 Object.values(META).forEach(l=>Array.isArray(l)&&l.forEach(it=>{if(it.id){PRE.push(it.id+'.png');if(it.place)PRE.push(it.place+'.png')}}));
-for(let i=0;i<8;i++)PRE.push(`bead_${i}.png`);
+for(let i=0;i<13;i++)PRE.push(`bead_${i}.png`);
 META.cookie.forEach(c=>(c.pieces||[]).forEach(p=>PRE.push(p[0]+'.png')));
 let n=0;
 // a receipt link (opened on a phone) only needs the pictures that are on the cake
